@@ -85,22 +85,6 @@ class AppTheme {
           borderSide: BorderSide(color: colorScheme.primary, width: 2),
         ),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        elevation: 3,
-        height: 72,
-        indicatorColor: colorScheme.primary.withValues(alpha: 0.15),
-        labelTextStyle: WidgetStateProperty.resolveWith((states) {
-          if (states.contains(WidgetState.selected)) {
-            return baseTextTheme.labelSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: colorScheme.primary,
-            );
-          }
-          return baseTextTheme.labelSmall?.copyWith(
-            color: colorScheme.onSurfaceVariant,
           );
-        }),
-      ),
-    );
   }
 }

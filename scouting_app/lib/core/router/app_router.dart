@@ -20,6 +20,10 @@ import '../../features/events/screens/event_payments_screen.dart';
 import '../../features/calendar/screens/calendar_screen.dart';
 import '../../features/calendar/screens/event_detail_screen.dart';
 import '../../features/warehouse/screens/warehouse_screen.dart';
+import '../../features/management/screens/management_screen.dart';
+import '../../features/management/screens/archive_screen.dart';
+import '../../features/management/screens/archive_detail_screen.dart';
+import '../../features/management/screens/socio_archive_detail_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
@@ -142,6 +146,29 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/profile/censimento',
         builder: (context, state) => const CensimentoScreen(),
+      ),
+      GoRoute(
+        path: '/management',
+        builder: (context, state) => const ManagementScreen(),
+      ),
+      GoRoute(
+        path: '/management/archive',
+        builder: (context, state) => const ArchiveScreen(),
+      ),
+      GoRoute(
+        path: '/management/archive/:annoInizio',
+        builder: (context, state) {
+          final annoInizio = int.parse(state.pathParameters['annoInizio']!);
+          return ArchiveDetailScreen(annoInizio: annoInizio);
+        },
+      ),
+      GoRoute(
+        path: '/management/archive/:annoInizio/socio/:profileId',
+        builder: (context, state) {
+          final annoInizio = int.parse(state.pathParameters['annoInizio']!);
+          final profileId = state.pathParameters['profileId']!;
+          return SocioArchiveDetailScreen(annoInizio: annoInizio, profileId: profileId);
+        },
       ),
     ],
   );

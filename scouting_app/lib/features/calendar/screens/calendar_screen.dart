@@ -11,6 +11,85 @@ import '../../../core/theme/app_colors.dart';
 // Enum per la vista del calendario
 enum CalendarView { month, week, day }
 
+/// A responsive SegmentedButton that dynamically adjusts label font size
+/// to ensure text always fits on a single line regardless of screen width.
+class _ResponsiveCalendarViewSelector extends StatelessWidget {
+  final CalendarView selectedView;
+  final ValueChanged<CalendarView> onSelectionChanged;
+
+  const _ResponsiveCalendarViewSelector({
+    required this.selectedView,
+    required this.onSelectionChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Calculate the available width per segment
+        final screenWidth = constraints.maxWidth;
+        const segmentCount = 3;
+        final itemWidth = screenWidth / segmentCount;
+
+        // Labels for each segment
+        const labels = ['Mese', 'Settimana', 'Giorno'];
+
+        // Find the longest label to determine required font size
+        String longestLabel = '';
+        for (final label in labels) {
+          if (label.length > longestLabel.length) {
+            longestLabel = label;
+          }
+        }
+
+        // Estimate the maximum font size that fits on one line
+        const double minFontSize = 10.0;
+        const double maxFontSize = 14.0;
+
+        // Calculate based on longest label length and available width
+        // Average character width at 12pt is ~6-7px, add padding for icons
+        final estimatedCharWidth = 7.0;
+        final requiredWidth = longestLabel.length * estimatedCharWidth + 40; // 40px for icon + padding
+        final scaleFactor = (itemWidth / requiredWidth).clamp(0.7, 1.0);
+        final fontSize = (12 * scaleFactor).clamp(minFontSize, maxFontSize);
+
+        return SegmentedButton<CalendarView>(
+          selected: {selectedView},
+          onSelectionChanged: (val) => onSelectionChanged(val.first),
+          style: ButtonStyle(
+            textStyle: WidgetStateProperty.resolveWith<TextStyle>((states) {
+              final isSelected = states.contains(WidgetState.selected);
+              return TextStyle(
+                fontSize: fontSize,
+                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+              );
+            }),
+            padding: WidgetStateProperty.all(const EdgeInsets.symmetric(horizontal: 8, vertical: 8)),
+            minimumSize: WidgetStateProperty.all(Size(0, 36)),
+          ),
+          segments: const [
+            ButtonSegment(
+              value: CalendarView.month,
+              label: Text('Mese'),
+              icon: Icon(Icons.calendar_month, size: 16),
+            ),
+            ButtonSegment(
+              value: CalendarView.week,
+              label: Text('Settimana'),
+              icon: Icon(Icons.view_week, size: 16),
+            ),
+            ButtonSegment(
+              value: CalendarView.day,
+              label: Text('Giorno'),
+              icon: Icon(Icons.view_day, size: 16),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
 // Provider per la data selezionata e la vista
 final selectedDateProvider = StateProvider<DateTime>((ref) => DateTime.now());
 final calendarViewProvider = StateProvider<CalendarView>((ref) => CalendarView.month);
@@ -26,12 +105,19 @@ class CalendarScreen extends ConsumerStatefulWidget {
 class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   late PageController _pageController;
   late DateTime _currentMonth;
+  bool _showFabLabel = true;
 
   @override
   void initState() {
     super.initState();
     _currentMonth = DateTime(DateTime.now().year, DateTime.now().month, 1);
     _pageController = PageController(initialPage: 1000);
+    // Show full FAB label for 2 seconds, then hide it
+    Future.delayed(const Duration(seconds: 2), () {
+      if (mounted) {
+        setState(() => _showFabLabel = false);
+      }
+    });
   }
 
   @override
@@ -65,18 +151,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 onPressed: () => context.push('/notifications'),
               );
             },
-          ),
-          IconButton(
-            icon: const Icon(Icons.today),
-            onPressed: () {
-              final now = DateTime.now();
-              ref.read(selectedDateProvider.notifier).state = now;
-              setState(() {
-                _currentMonth = DateTime(now.year, now.month, 1);
-                _pageController.jumpToPage(1000);
-              });
-            },
-            tooltip: 'Oggi',
           ),
         ],
       ),
@@ -121,31 +195,11 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   Widget _buildViewSelector(CalendarView currentView) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: SegmentedButton<CalendarView>(
-          selected: {currentView},
-          onSelectionChanged: (val) {
-            ref.read(calendarViewProvider.notifier).state = val.first;
-          },
-          segments: const [
-            ButtonSegment(
-              value: CalendarView.month,
-              label: Text('Mese'),
-              icon: Icon(Icons.calendar_month, size: 16),
-            ),
-            ButtonSegment(
-              value: CalendarView.week,
-              label: Text('Settimana'),
-              icon: Icon(Icons.view_week, size: 16),
-            ),
-            ButtonSegment(
-              value: CalendarView.day,
-              label: Text('Giorno'),
-              icon: Icon(Icons.view_day, size: 16),
-            ),
-          ],
-        ),
+      child: _ResponsiveCalendarViewSelector(
+        selectedView: currentView,
+        onSelectionChanged: (view) {
+          ref.read(calendarViewProvider.notifier).state = view;
+        },
       ),
     );
   }
@@ -266,14 +320,16 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     // - Se l'utente ha selezionato un giorno in questo mese: solo eventi di quel giorno
     // - Altrimenti: tutti gli eventi del mese corrente visualizzato
     List<EventModel> eventsToShow;
-    String emptyMessage;
+    String emptyMessageLine1;
+    String emptyMessageLine2;
     if (isSelectedDayInCurrentMonth) {
       final selectedKey = DateFormat('yyyy-MM-dd').format(selectedDate);
       eventsToShow = eventsByDay[selectedKey] ?? [];
       final weekday = DateFormat('EEEE', 'it_IT').format(selectedDate);
       final day = selectedDate.day;
       final month = DateFormat('MMMM', 'it_IT').format(selectedDate);
-      emptyMessage = 'nessun evento in programma $weekday $day $month';
+      emptyMessageLine1 = 'nessun evento in programma';
+      emptyMessageLine2 = '$weekday $day $month';
     } else {
       // Mostra tutti gli eventi del mese visualizzato
       eventsToShow = [];
@@ -283,7 +339,8 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         eventsToShow.addAll(eventsByDay[key] ?? []);
       }
       final month = DateFormat('MMMM', 'it_IT').format(firstDayOfMonth);
-      emptyMessage = 'nessun evento in programma per $month';
+      emptyMessageLine1 = 'nessun evento in programma';
+      emptyMessageLine2 = 'per $month';
     }
 
     // Altezza fissa per ogni riga settimana
@@ -422,9 +479,21 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 return Center(
                   child: Padding(
                     padding: const EdgeInsets.all(32),
-                    child: Text(
-                      emptyMessage,
-                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          emptyMessageLine1,
+                          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          emptyMessageLine2,
+                          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
                     ),
                   ),
                 );
@@ -465,7 +534,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final weekday = DateFormat('EEEE', 'it_IT').format(selectedDate);
     final day = selectedDate.day;
     final month = DateFormat('MMMM', 'it_IT').format(selectedDate);
-    final emptyMessage = 'nessun evento in programma $weekday $day $month';
 
     return Column(
       children: [
@@ -519,15 +587,18 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                             ),
                           ),
                         ),
-                        if (hasEvents)
+                        // Always render a container with the same height to prevent layout shift
+                          // Show dot if hasEvents, otherwise empty space
                           Container(
                             width: 6,
                             height: 6,
                             margin: const EdgeInsets.only(top: 2),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.primary,
-                              shape: BoxShape.circle,
-                            ),
+                            decoration: hasEvents
+                                ? BoxDecoration(
+                                    color: Theme.of(context).colorScheme.primary,
+                                    shape: BoxShape.circle,
+                                  )
+                                : null,
                           ),
                       ],
                     ),
@@ -544,9 +615,21 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
         Expanded(
           child: dayEvents.isEmpty
               ? Center(
-                  child: Text(
-                    emptyMessage,
-                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'nessun evento in programma',
+                        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '$weekday $day $month',
+                        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
                   ),
                 )
               : ListView.builder(
@@ -572,7 +655,6 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final weekday = DateFormat('EEEE', 'it_IT').format(selectedDate);
     final day = selectedDate.day;
     final month = DateFormat('MMMM', 'it_IT').format(selectedDate);
-    final emptyMessage = 'nessun evento in programma $weekday $day $month';
 
     if (dayEvents.isEmpty) {
       return Center(
@@ -582,8 +664,15 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             Icon(Icons.event_busy, size: 64, color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.4)),
             const SizedBox(height: 16),
             Text(
-              emptyMessage,
+              'nessun evento in programma',
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '$weekday $day $month',
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              textAlign: TextAlign.center,
             ),
           ],
         ),
@@ -942,10 +1031,63 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
     if (!canCreate) return null;
 
-    return FloatingActionButton.extended(
-      onPressed: () => context.push('/events/create'),
-      icon: const Icon(Icons.add),
-      label: const Text('Nuova Attività'),
+    // Use a fixed maximum width to avoid constraint interpolation issues
+    const double maxFabWidth = 200.0;
+    const double minFabWidth = 56.0;
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+      width: _showFabLabel ? maxFabWidth : minFabWidth,
+      height: 56,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(_showFabLabel ? 16 : 28),
+        color: Theme.of(context).colorScheme.primary,
+        boxShadow: [
+          BoxShadow(
+            color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4),
+            blurRadius: 8,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(_showFabLabel ? 16 : 28),
+          onTap: () => context.push('/events/create'),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // The "+" icon is always visible and centered
+              const Icon(Icons.add, color: Colors.white, size: 24),
+              // Text label animates in/out with opacity and width
+              AnimatedOpacity(
+                duration: const Duration(milliseconds: 200),
+                opacity: _showFabLabel ? 1.0 : 0.0,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeInOut,
+                  width: _showFabLabel ? null : 0,
+                  child: _showFabLabel
+                      ? const Padding(
+                          padding: EdgeInsets.only(left: 12),
+                          child: Text(
+                            'Nuova Attività',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                            ),
+                          ),
+                        )
+                      : null,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
