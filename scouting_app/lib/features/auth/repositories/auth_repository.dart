@@ -1,9 +1,9 @@
 // Dart imports:
 import 'dart:async';
 
-// Flutter imports:
-import 'package:flutter/foundation.dart' show kDebugMode;
+// Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:scouting_app/core/services/logging_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Provider for [AuthRepository] which handles user authentication operations.
@@ -92,18 +92,10 @@ class AuthRepository {
 
       return null;
     } on AuthException catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Errore Auth: ${e.message}');
-      }
+      LoggingService.error('Errore Auth: ${e.message}');
       return e.message;
-    } on Exception catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Errore durante la registrazione: $e');
-      }
+    } on Object catch (e) {
+      LoggingService.error('Errore durante la registrazione: $e');
       return e.toString();
     }
   }
@@ -117,18 +109,10 @@ class AuthRepository {
       );
       return res.user != null;
     } on AuthException catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Errore durante il login: ${e.message}');
-      }
+      LoggingService.error('Errore durante il login: ${e.message}');
       return false;
-    } on Exception catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Errore durante il login: $e');
-      }
+    } on Object catch (e) {
+      LoggingService.error('Errore durante il login: $e');
       return false;
     }
   }
@@ -149,18 +133,10 @@ class AuthRepository {
 
       return data;
     } on AuthException catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Errore durante il recupero del profilo: $e');
-      }
+      LoggingService.error('Errore durante il recupero del profilo: $e');
       return null;
-    } on Exception catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Errore durante il recupero del profilo: $e');
-      }
+    } on Object catch (e) {
+      LoggingService.error('Errore durante il recupero del profilo: $e');
       return null;
     }
   }

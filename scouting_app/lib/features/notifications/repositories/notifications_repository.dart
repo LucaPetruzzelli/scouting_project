@@ -1,6 +1,5 @@
 // lib/features/notifications/repositories/notifications_repository.dart
 
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scouting_app/core/services/logging_service.dart';
 import 'package:scouting_app/features/notifications/models/notification_model.dart';
@@ -32,9 +31,7 @@ class NotificationsRepository {
 
       return response.map(NotificationModel.fromJson).toList();
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore recupero notifiche: $e', st);
-      }
+      LoggingService.error('Errore recupero notifiche: $e', st);
       throw Exception('Impossibile caricare le notifiche');
     }
   }
@@ -56,9 +53,7 @@ class NotificationsRepository {
           .from('notifications')
           .update({'is_read': true}).eq('id', id);
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore aggiornamento notifica: $e', st);
-      }
+      LoggingService.error('Errore aggiornamento notifica: $e', st);
       throw Exception('Impossibile aggiornare la notifica');
     }
   }
@@ -72,9 +67,7 @@ class NotificationsRepository {
           .eq('user_id', userId)
           .eq('is_read', false);
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore aggiornamento notifiche: $e', st);
-      }
+      LoggingService.error('Errore aggiornamento notifiche: $e', st);
       throw Exception('Impossibile aggiornare le notifiche');
     }
   }
@@ -84,9 +77,7 @@ class NotificationsRepository {
     try {
       await _supabase.from('notifications').delete().eq('id', id);
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore eliminazione notifica: $e', st);
-      }
+      LoggingService.error('Errore eliminazione notifica: $e', st);
       throw Exception('Impossibile eliminare la notifica');
     }
   }

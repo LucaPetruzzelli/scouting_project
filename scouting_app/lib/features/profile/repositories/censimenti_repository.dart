@@ -2,7 +2,6 @@
 
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:scouting_app/core/services/logging_service.dart';
@@ -35,9 +34,7 @@ class CensimentiRepository {
 
       return List<Map<String, dynamic>>.from(response);
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore getMyCensimentoDocuments: $e', st);
-      }
+      LoggingService.error('Errore getMyCensimentoDocuments: $e', st);
       return [];
     }
   }
@@ -53,9 +50,7 @@ class CensimentiRepository {
 
       return List<Map<String, dynamic>>.from(response);
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore getPendingCensimentoDocuments: $e', st);
-      }
+      LoggingService.error('Errore getPendingCensimentoDocuments: $e', st);
       return [];
     }
   }
@@ -99,9 +94,7 @@ class CensimentiRepository {
 
       return true;
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore uploadDocument: $e', st);
-      }
+      LoggingService.error('Errore uploadDocument: $e', st);
       return false;
     }
   }
@@ -121,9 +114,7 @@ class CensimentiRepository {
 
       return response.isNotEmpty;
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore updateStatus documento: $e', st);
-      }
+      LoggingService.error('Errore updateStatus documento: $e', st);
       return false;
     }
   }
@@ -136,9 +127,7 @@ class CensimentiRepository {
           .createSignedUrl(filePath, 60);
       return signedUrl;
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore getFileUrl: $e', st);
-      }
+      LoggingService.error('Errore getFileUrl: $e', st);
       return '';
     }
   }

@@ -6,8 +6,12 @@ import 'package:csv/csv.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:scouting_app/core/services/logging_service.dart';
 
 /// Utility service for exporting data to various formats.
+///
+/// Supports exporting data to CSV format with options for sharing,
+/// saving to files, or sharing externally via the system share sheet.
 class ExportService {
   /// Exports selected data to a CSV file and offers to share or save it.
   ///
@@ -45,12 +49,8 @@ class ExportService {
         [XFile(filePath)],
         text: 'Esportazione dati scout',
       );
-    } catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print("Errore durante l'esportazione in CSV: $e");
-      }
+    } on Exception catch (e, st) {
+      LoggingService.error('Errore durante l\'esportazione in CSV: $e', st);
       rethrow;
     }
   }

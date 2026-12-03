@@ -1,13 +1,11 @@
 // Dart imports:
 import 'dart:io';
 
-// Flutter imports:
-import 'package:flutter/foundation.dart';
-
 // Package imports:
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:scouting_app/core/services/logging_service.dart';
 
 /// Utility class for compressing images and validating PDF files.
 class DocumentCompressor {
@@ -40,11 +38,7 @@ class DocumentCompressor {
 
       return File(result.path);
     } on FileSystemException catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        debugPrint("Errore durante la compressione dell'immagine: $e");
-      }
+      LoggingService.error("Errore durante la compressione dell'immagine: $e");
       return file; // Ritorna il file originale se la compressione fallisce
     }
   }

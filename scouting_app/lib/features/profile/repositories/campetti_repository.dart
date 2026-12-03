@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:scouting_app/core/services/logging_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -27,9 +26,7 @@ class CampettiRepository {
           .order('data_inizio', ascending: false);
       return List<Map<String, dynamic>>.from(response);
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore recupero campetti: $e', st);
-      }
+      LoggingService.error('Errore recupero campetti: $e', st);
       return [];
     }
   }
@@ -40,9 +37,7 @@ class CampettiRepository {
       await _supabase.from('campetti').insert(data);
       return true;
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore inserimento campetto: $e', st);
-      }
+      LoggingService.error('Errore inserimento campetto: $e', st);
       return false;
     }
   }
@@ -53,9 +48,7 @@ class CampettiRepository {
       await _supabase.from('campetti').delete().eq('id', id);
       return true;
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore eliminazione campetto: $e', st);
-      }
+      LoggingService.error('Errore eliminazione campetto: $e', st);
       return false;
     }
   }
@@ -71,9 +64,7 @@ class CampettiRepository {
           .order('created_at', ascending: false);
       return List<Map<String, dynamic>>.from(response);
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore recupero campetti in attesa: $e', st);
-      }
+      LoggingService.error('Errore recupero campetti in attesa: $e', st);
       return [];
     }
   }
@@ -83,16 +74,9 @@ class CampettiRepository {
     try {
       final uid = _supabase.auth.currentUser?.id;
       if (uid == null) {
-        if (kDebugMode) {
-          LoggingService.warning(
-              'Utente non autenticato, non è possibile aggiornare lo status del campetto');
-        }
+        LoggingService.error(
+            'Utente non autenticato, non è possibile aggiornare lo status del campetto');
         return false;
-      }
-      final myProfile =
-          await _supabase.from('profiles').select().eq('id', uid).maybeSingle();
-      if (kDebugMode) {
-        LoggingService.debug('DEBUG IL MIO PROFILO: $myProfile');
       }
 
       final response = await _supabase
@@ -104,22 +88,14 @@ class CampettiRepository {
           .eq('id', id)
           .select();
 
-      if (kDebugMode) {
-        LoggingService.debug('DEBUG UPDATE CAMPETTO: $response');
-      }
-
       if (response.isEmpty) {
-        if (kDebugMode) {
-          LoggingService.warning(
-              'Nessuna riga modificata. Probabilmente bloccato dalla policy RLS UPDATE.');
-        }
+        LoggingService.error(
+            'Nessuna riga modificata. Probabilmente bloccato dalla policy RLS UPDATE.');
         return false;
       }
       return true;
     } on Object catch (e, st) {
-      if (kDebugMode) {
-        LoggingService.error('Errore aggiornamento status campetto: $e', st);
-      }
+      LoggingService.error('Errore aggiornamento status campetto: $e', st);
       return false;
     }
   }

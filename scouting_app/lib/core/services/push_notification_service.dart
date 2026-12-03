@@ -3,8 +3,8 @@ import 'dart:async';
 
 // Package imports:
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:scouting_app/core/services/logging_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Service for managing push notifications using Firebase Cloud Messaging (FCM)
@@ -35,11 +35,7 @@ class PushNotificationService {
     final settings = await _fcm.requestPermission();
 
     if (settings.authorizationStatus != AuthorizationStatus.authorized) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Permesso notifiche negato');
-      }
+      LoggingService.debug('Permesso notifiche negato');
       return;
     }
 
@@ -97,12 +93,8 @@ class PushNotificationService {
   Future<String?> getToken() async {
     try {
       return await _fcm.getToken();
-    } on Exception catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Errore recupero token: $e');
-      }
+    } on Object catch (e) {
+      LoggingService.error('Errore recupero token: $e');
       return null;
     }
   }
@@ -117,27 +109,15 @@ class PushNotificationService {
         await Supabase.instance.client
             .from('profiles')
             .update({'fcm_token': token}).eq('id', userId);
-        // Debug logging for development - print statements are ignored in release builds.
-        // ignore: avoid_print
-        if (kDebugMode) {
-          print('FCM Token salvato nel DB.');
-        }
+        LoggingService.debug('FCM Token salvato nel DB.');
       }
-    } on Exception catch (e) {
-      // Debug logging for development - print statements are ignored in release builds.
-      // ignore: avoid_print
-      if (kDebugMode) {
-        print('Errore salvataggio token: $e');
-      }
+    } on Object catch (e) {
+      LoggingService.error('Errore salvataggio token: $e');
     }
   }
 }
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // Debug logging for development - print statements are ignored in release builds.
-  // ignore: avoid_print
-  if (kDebugMode) {
-    print('Messaggio in background ricevuto: ${message.messageId}');
-  }
+  LoggingService.debug('Messaggio in background ricevuto: ${message.messageId}');
 }
