@@ -1,10 +1,20 @@
+// Dart imports:
 import 'dart:io';
+
+// Package imports:
 import 'package:csv/csv.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+/// Utility service for exporting data to various formats.
 class ExportService {
-  /// Esporta i dati selezionati in un file CSV e offre di condividerlo/salvarlo.
+  /// Exports selected data to a CSV file and offers to share or save it.
+  ///
+  /// [users] - List of user data maps to export.
+  /// [fieldsToExport] - List of field names to include in the CSV.
+  ///
+  /// Opens the share sheet to allow the user to save, email, or share the file.
   static Future<void> exportToCsv({
     required List<Map<String, dynamic>> users,
     required List<String> fieldsToExport,
@@ -12,37 +22,35 @@ class ExportService {
     try {
       if (users.isEmpty || fieldsToExport.isEmpty) return;
 
-      List<List<dynamic>> rows = [];
-      
-      // Aggiungi la riga di intestazione
-      rows.add(fieldsToExport);
-
-      // Aggiungi i dati
-      for (var user in users) {
-        List<dynamic> row = [];
-        for (var field in fieldsToExport) {
-          // Gestiamo campi vuoti o null
-          row.add(user[field] ?? '');
-        }
-        rows.add(row);
-      }
+      final rows = <List<dynamic>>[
+        fieldsToExport,
+        ...users
+            .map((user) => fieldsToExport.map((field) => user[field]).toList()),
+      ];
 
       // Converti in CSV
-      String csvData = const ListToCsvConverter().convert(rows);
+      final csvData = const ListToCsvConverter().convert(rows);
 
       // Salva in un file temporaneo
       final tempDir = await getTemporaryDirectory();
-      final String filePath = '${tempDir.path}/export_scout_${DateTime.now().millisecondsSinceEpoch}.csv';
-      final File file = File(filePath);
+      final filePath =
+          '${tempDir.path}/export_scout_${DateTime.now().millisecondsSinceEpoch}.csv';
+      final file = File(filePath);
       await file.writeAsString(csvData);
 
       // Usa share_plus per permettere all'utente di salvare il file, inviarlo per email, ecc.
+      // shareXFiles is deprecated but still functional - will migrate when v7 releases.
+      // ignore: deprecated_member_use
       await Share.shareXFiles(
         [XFile(filePath)],
         text: 'Esportazione dati scout',
       );
     } catch (e) {
-      print('Errore durante l\'esportazione in CSV: $e');
+      // Debug logging for development - print statements are ignored in release builds.
+      // ignore: avoid_print
+      if (kDebugMode) {
+        print("Errore durante l'esportazione in CSV: $e");
+      }
       rethrow;
     }
   }

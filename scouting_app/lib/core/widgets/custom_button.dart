@@ -1,54 +1,55 @@
+// lib/core/widgets/custom_button.dart
+// Package imports:
 import 'package:flutter/material.dart';
 
+/// A customizable button widget with optional loading state.
+///
+/// [text] - The label text to display on the button.
+/// [onPressed] - Callback when the button is pressed.
+/// [loading] - If true, shows a circular progress indicator instead of text.
+/// [backgroundColor] - Optional background color override.
+/// [foregroundColor] - Optional foreground color (text/icon) override.
 class CustomButton extends StatelessWidget {
-  final String text;
-  final VoidCallback onPressed;
-  final bool isLoading;
-  final bool isSecondary;
-
+  /// Creates a [CustomButton] widget.
   const CustomButton({
-    super.key,
     required this.text,
     required this.onPressed,
-    this.isLoading = false,
-    this.isSecondary = false,
+    this.backgroundColor,
+    this.foregroundColor,
+    this.loading = false,
+    super.key,
   });
+
+  /// The label text to display on the button.
+  final String text;
+
+  /// Callback when the button is pressed.
+  final VoidCallback onPressed;
+
+  /// Optional background color override.
+  final Color? backgroundColor;
+
+  /// Optional foreground color (text/icon) override.
+  final Color? foregroundColor;
+
+  /// If true, shows a circular progress indicator instead of text.
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
-    if (isSecondary) {
-      return OutlinedButton(
-        onPressed: isLoading ? null : onPressed,
-        style: OutlinedButton.styleFrom(
-          side: BorderSide(color: Theme.of(context).colorScheme.primary),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-        child: _buildChild(context),
-      );
-    }
-
     return ElevatedButton(
-      onPressed: isLoading ? null : onPressed,
-      child: _buildChild(context),
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: backgroundColor,
+        foregroundColor: foregroundColor,
+      ),
+      child: loading
+          ? const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : Text(text),
     );
-  }
-
-  Widget _buildChild(BuildContext context) {
-    if (isLoading) {
-      return SizedBox(
-        height: 20,
-        width: 20,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          valueColor: AlwaysStoppedAnimation<Color>(
-            isSecondary
-                ? Theme.of(context).colorScheme.primary
-                : Theme.of(context).colorScheme.onPrimary,
-          ),
-        ),
-      );
-    }
-    return Text(text);
   }
 }

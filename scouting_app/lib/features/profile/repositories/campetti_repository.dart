@@ -1,17 +1,24 @@
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:scouting_app/core/services/logging_service.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// Provider for [CampettiRepository] instance.
 final campettiRepositoryProvider = Provider<CampettiRepository>((ref) {
   return CampettiRepository(Supabase.instance.client);
 });
 
+/// Repository for managing campetti (credits) data.
 class CampettiRepository {
-  final SupabaseClient _supabase;
-
+  /// Creates a [CampettiRepository] with the given [SupabaseClient].
   CampettiRepository(this._supabase);
 
-  // Ottieni i campetti di uno specifico profilo
-  Future<List<Map<String, dynamic>>> getCampettiByProfile(String profileId) async {
+  /// The Supabase client for database operations.
+  final SupabaseClient _supabase;
+
+  /// Retrieves campetti for a specific profile.
+  Future<List<Map<String, dynamic>>> getCampettiByProfile(
+      String profileId) async {
     try {
       final response = await _supabase
           .from('campetti')
@@ -19,35 +26,41 @@ class CampettiRepository {
           .eq('profile_id', profileId)
           .order('data_inizio', ascending: false);
       return List<Map<String, dynamic>>.from(response);
-    } catch (e) {
-      print('Errore recupero campetti: $e');
+    } on Object catch (e, st) {
+      if (kDebugMode) {
+        LoggingService.error('Errore recupero campetti: $e', st);
+      }
       return [];
     }
   }
 
-  // Aggiungi un nuovo campetto
+  /// Inserts a new campetto.
   Future<bool> insertCampetto(Map<String, dynamic> data) async {
     try {
       await _supabase.from('campetti').insert(data);
       return true;
-    } catch (e) {
-      print('Errore inserimento campetto: $e');
+    } on Object catch (e, st) {
+      if (kDebugMode) {
+        LoggingService.error('Errore inserimento campetto: $e', st);
+      }
       return false;
     }
   }
 
-  // Elimina un campetto (se permesso dalle policy RLS)
+  /// Deletes a campetto (if permitted by RLS policies).
   Future<bool> deleteCampetto(String id) async {
     try {
       await _supabase.from('campetti').delete().eq('id', id);
       return true;
-    } catch (e) {
-      print('Errore eliminazione campetto: $e');
+    } on Object catch (e, st) {
+      if (kDebugMode) {
+        LoggingService.error('Errore eliminazione campetto: $e', st);
+      }
       return false;
     }
   }
 
-  // Ottieni tutti i campetti in attesa di validazione (per i capi)
+  /// Retrieves all pending campetti awaiting validation (for leaders).
   Future<List<Map<String, dynamic>>> getPendingCampetti() async {
     try {
       // Dobbiamo specificare la Foreign Key (!profile_id) perché campetti ha due FK verso profiles
@@ -57,33 +70,56 @@ class CampettiRepository {
           .eq('status', 'pending')
           .order('created_at', ascending: false);
       return List<Map<String, dynamic>>.from(response);
-    } catch (e) {
-      print('Errore recupero campetti in attesa: $e');
+    } on Object catch (e, st) {
+      if (kDebugMode) {
+        LoggingService.error('Errore recupero campetti in attesa: $e', st);
+      }
       return [];
     }
   }
 
-  // Valida o rifiuta un campetto
+  /// Validates or rejects a campetto.
   Future<bool> updateCampettoStatus(String id, String status) async {
     try {
       final uid = _supabase.auth.currentUser?.id;
-      final myProfile = await _supabase.from('profiles').select().eq('id', uid as Object).maybeSingle();
-      print('DEBUG IL MIO PROFILO: $myProfile');
+      if (uid == null) {
+        if (kDebugMode) {
+          LoggingService.warning(
+              'Utente non autenticato, non è possibile aggiornare lo status del campetto');
+        }
+        return false;
+      }
+      final myProfile =
+          await _supabase.from('profiles').select().eq('id', uid).maybeSingle();
+      if (kDebugMode) {
+        LoggingService.debug('DEBUG IL MIO PROFILO: $myProfile');
+      }
 
-      final response = await _supabase.from('campetti').update({
-        'status': status,
-        'validated_by': uid,
-      }).eq('id', id).select();
-      
-      print('DEBUG UPDATE CAMPETTO: $response');
-      
+      final response = await _supabase
+          .from('campetti')
+          .update({
+            'status': status,
+            'validated_by': uid,
+          })
+          .eq('id', id)
+          .select();
+
+      if (kDebugMode) {
+        LoggingService.debug('DEBUG UPDATE CAMPETTO: $response');
+      }
+
       if (response.isEmpty) {
-        print('Nessuna riga modificata. Probabilmente bloccato dalla policy RLS UPDATE.');
+        if (kDebugMode) {
+          LoggingService.warning(
+              'Nessuna riga modificata. Probabilmente bloccato dalla policy RLS UPDATE.');
+        }
         return false;
       }
       return true;
-    } catch (e) {
-      print('Errore aggiornamento status campetto: $e');
+    } on Object catch (e, st) {
+      if (kDebugMode) {
+        LoggingService.error('Errore aggiornamento status campetto: $e', st);
+      }
       return false;
     }
   }

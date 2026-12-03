@@ -1,18 +1,34 @@
+// Dart imports:
+import 'dart:async';
+
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../models/event_model.dart';
-import '../providers/events_provider.dart';
-import '../../auth/providers/auth_provider.dart';
 import 'package:intl/intl.dart';
-import '../widgets/multi_select_target_dialog.dart';
 
+// Project imports:
+import 'package:scouting_app/features/auth/providers/auth_provider.dart';
+import 'package:scouting_app/features/events/models/event_model.dart';
+import 'package:scouting_app/features/events/providers/events_provider.dart';
+import 'package:scouting_app/features/events/widgets/multi_select_target_dialog.dart';
+
+/// Screen for creating or editing events.
 class EventCreationScreen extends ConsumerStatefulWidget {
+  /// Creates an [EventCreationScreen] widget.
+  const EventCreationScreen({
+    this.eventToEdit,
+    super.key,
+  });
+
+  /// The event to edit, or null for creating a new event.
   final EventModel? eventToEdit;
-  const EventCreationScreen({super.key, this.eventToEdit});
 
   @override
-  ConsumerState<EventCreationScreen> createState() => _EventCreationScreenState();
+  ConsumerState<EventCreationScreen> createState() =>
+      _EventCreationScreenState();
 }
 
 class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
@@ -35,30 +51,32 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
   @override
   void initState() {
     super.initState();
+    _targetSelection = const TargetSelection();
+
     if (widget.eventToEdit != null) {
-      final e = widget.eventToEdit!;
-      _titleController.text = e.title;
-      _descController.text = e.description ?? '';
-      _locationController.text = e.location ?? '';
-      _eventType = e.eventType;
-      _hasFee = e.fee != null;
-      if (e.fee != null) {
-        _feeController.text = e.fee.toString();
-      }
-      _startDate = e.startDate;
-      _endDate = e.endDate;
-      _hasGroups = e.hasGroups;
-      _targetSelection = TargetSelection(
-        roles: e.targetRoles,
-        branches: e.targetBranches,
-        squads: e.targetSquads,
-        users: e.targetUsers,
-      );
-      _initialized = true;
-    } else {
-      // Inizializzazione temporanea, verrà sovrascritta nel primo build quando il profilo è disponibile
-      _targetSelection = TargetSelection(roles: [], branches: [], squads: [], users: []);
+      _initializeFromEvent(widget.eventToEdit!);
     }
+  }
+
+  void _initializeFromEvent(EventModel e) {
+    _titleController.text = e.title;
+    _descController.text = e.description ?? '';
+    _locationController.text = e.location ?? '';
+    _eventType = e.eventType;
+    _hasFee = e.fee != null;
+    if (e.fee != null) {
+      _feeController.text = e.fee.toString();
+    }
+    _startDate = e.startDate;
+    _endDate = e.endDate;
+    _hasGroups = e.hasGroups;
+    _targetSelection = TargetSelection(
+      roles: e.targetRoles,
+      branches: e.targetBranches,
+      squads: e.targetSquads,
+      users: e.targetUsers,
+    );
+    _initialized = true;
   }
 
   bool _isSaving = false;
@@ -89,7 +107,8 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
     );
     if (time == null) return;
 
-    final dateTime = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+    final dateTime =
+        DateTime(date.year, date.month, date.day, time.hour, time.minute);
     setState(() {
       if (isStart) {
         _startDate = dateTime;
@@ -105,7 +124,8 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
   Future<void> _saveEvent() async {
     if (!_formKey.currentState!.validate()) return;
     if (_startDate == null || _endDate == null) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Seleziona le date dell\'evento')));
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("Seleziona le date dell'evento")));
       return;
     }
 
@@ -119,54 +139,54 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
     final extraPerms = profile['extra_permissions'] as Map<String, dynamic>?;
     final canCreateGroup = extraPerms?['can_create_group_events'] == true;
 
-    List<String> finalRoles = List.from(_targetSelection.roles);
-    List<String> finalBranches = List.from(_targetSelection.branches);
-    List<String> finalSquads = List.from(_targetSelection.squads);
-    List<String> finalUsers = List.from(_targetSelection.users);
+    final roles = List<String>.from(_targetSelection.roles);
+    var branches = List<String>.from(_targetSelection.branches);
+    var squads = List<String>.from(_targetSelection.squads);
+    final users = List<String>.from(_targetSelection.users);
 
     final isCapoGruppo = role == 'capo gruppo';
     final isCapoUnita = role == 'capo';
-    final isCapoSquad = role == 'socio' && (squadRole == 'capo' || squadRole == 'vice');
+    final isCapoSquad =
+        role == 'socio' && (squadRole == 'capo' || squadRole == 'vice');
 
     if (!isCapoGruppo && !(isCapoUnita && canCreateGroup)) {
       if (isCapoUnita) {
         // Forza la branca del capo se non specificata (già filtrata dal dialog, ma per sicurezza backend-side)
-        if (finalBranches.isEmpty && finalUsers.isEmpty) {
-          finalBranches = [branch ?? ''];
+        if (branches.isEmpty && users.isEmpty) {
+          branches = [branch ?? ''];
         }
       } else if (isCapoSquad) {
         // Forza squadriglia
-        if (finalSquads.isEmpty && finalUsers.isEmpty) {
-          finalSquads = [squadName ?? ''];
+        if (squads.isEmpty && users.isEmpty) {
+          squads = [squadName ?? ''];
         }
       }
     }
 
-    setState(() => _isSaving = true);
-
     try {
       final event = EventModel(
-        id: widget.eventToEdit?.id ?? '', // Lasciamo generare a Supabase se vuoto
+        id: widget.eventToEdit?.id ?? '',
         title: _titleController.text.trim(),
         description: _descController.text.trim(),
         startDate: _startDate!,
         endDate: _endDate!,
         location: _locationController.text.trim(),
-        createdBy: widget.eventToEdit?.createdBy ?? profile['id'],
-        targetRoles: finalRoles,
-        targetBranches: finalBranches,
-        targetSquads: finalSquads,
-        targetUsers: finalUsers,
+        createdBy: widget.eventToEdit?.createdBy ?? (profile['id'] as String),
+        targetRoles: roles,
+        targetBranches: branches,
+        targetSquads: squads,
+        targetUsers: users,
         eventType: _eventType,
-        fee: _hasFee ? double.tryParse(_feeController.text.replaceAll(',', '.')) : null,
+        fee: _hasFee
+            ? double.tryParse(_feeController.text.replaceAll(',', '.'))
+            : null,
         hasGroups: _hasGroups,
         groupsData: widget.eventToEdit?.groupsData ?? const [],
         createdAt: widget.eventToEdit?.createdAt ?? DateTime.now(),
       );
 
       if (_hasGroups) {
-        setState(() => _isSaving = false);
-        context.push('/events/create/groups', extra: event);
+        await context.push('/events/create/groups', extra: event);
       } else {
         if (event.id.isNotEmpty) {
           await ref.read(eventsProvider.notifier).updateEvent(event);
@@ -174,13 +194,17 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
           await ref.read(eventsProvider.notifier).createEvent(event);
         }
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(event.id.isNotEmpty ? 'Evento aggiornato!' : 'Evento creato!')));
-          context.pop();
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+              content: Text(event.id.isNotEmpty
+                  ? 'Evento aggiornato!'
+                  : 'Evento creato!')));
+          if (mounted) context.pop();
         }
       }
-    } catch (e) {
+    } on Object catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Errore: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Errore: $e')));
         setState(() => _isSaving = false);
       }
     }
@@ -189,12 +213,14 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
   @override
   Widget build(BuildContext context) {
     final profile = ref.watch(authProvider).profile;
-    if (profile == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    if (profile == null)
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
 
     if (!_initialized) {
       final userBranch = profile['branch'] as String?;
       if (userBranch != null && userBranch.isNotEmpty) {
-        _targetSelection = TargetSelection(roles: [], branches: [userBranch], squads: [], users: []);
+        _targetSelection = TargetSelection(
+            roles: [], branches: [userBranch], squads: [], users: []);
       }
       _initialized = true;
     }
@@ -202,19 +228,24 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
     final role = profile['role'] as String?;
     final branch = profile['branch'] as String?;
     final extraPerms = profile['extra_permissions'] as Map<String, dynamic>?;
-    
+
     final canCreateGroup = extraPerms?['can_create_group_events'] == true;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.eventToEdit != null ? 'Modifica Evento' : 'Nuovo Evento'),
+        title: Text(
+            widget.eventToEdit != null ? 'Modifica Evento' : 'Nuovo Evento'),
         actions: [
           IconButton(
-            icon: _isSaving 
-              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-              : Icon(_hasGroups ? Icons.arrow_forward : Icons.check),
+            icon: _isSaving
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                        color: Colors.white, strokeWidth: 2))
+                : Icon(_hasGroups ? Icons.arrow_forward : Icons.check),
             onPressed: _isSaving ? null : _saveEvent,
-          )
+          ),
         ],
       ),
       body: Form(
@@ -224,7 +255,8 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
           children: [
             DropdownButtonFormField<String>(
               value: _eventType,
-              decoration: const InputDecoration(labelText: 'Tipo di Evento', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'Tipo di Evento', border: OutlineInputBorder()),
               items: ['Riunione', 'Uscita', 'Campo', 'Altro'].map((type) {
                 return DropdownMenuItem(value: type, child: Text(type));
               }).toList(),
@@ -235,19 +267,25 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _titleController,
-              decoration: const InputDecoration(labelText: 'Titolo Evento', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'Titolo Evento', border: OutlineInputBorder()),
               validator: (v) => v!.isEmpty ? 'Obbligatorio' : null,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _descController,
-              decoration: const InputDecoration(labelText: 'Descrizione (opzionale)', border: OutlineInputBorder()),
+              decoration: const InputDecoration(
+                  labelText: 'Descrizione (opzionale)',
+                  border: OutlineInputBorder()),
               maxLines: 3,
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _locationController,
-              decoration: const InputDecoration(labelText: 'Luogo (opzionale)', border: OutlineInputBorder(), prefixIcon: Icon(Icons.location_on)),
+              decoration: const InputDecoration(
+                  labelText: 'Luogo (opzionale)',
+                  border: OutlineInputBorder(),
+                  prefixIcon: Icon(Icons.location_on)),
             ),
             const SizedBox(height: 16),
             CheckboxListTile(
@@ -259,11 +297,15 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
             ),
             if (_hasFee)
               Padding(
-                padding: const EdgeInsets.only(bottom: 16.0),
+                padding: const EdgeInsets.only(bottom: 16),
                 child: TextFormField(
                   controller: _feeController,
-                  decoration: const InputDecoration(labelText: 'Quota (€)', border: OutlineInputBorder(), prefixIcon: Icon(Icons.euro)),
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: const InputDecoration(
+                      labelText: 'Quota (€)',
+                      border: OutlineInputBorder(),
+                      prefixIcon: Icon(Icons.euro)),
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
                   validator: (v) => v!.isEmpty ? 'Inserisci la quota' : null,
                 ),
               ),
@@ -272,7 +314,9 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
                 Expanded(
                   child: ElevatedButton.icon(
                     icon: const Icon(Icons.calendar_month),
-                    label: Text(_startDate == null ? 'Inizio' : DateFormat('dd/MM/yy HH:mm').format(_startDate!)),
+                    label: Text(_startDate == null
+                        ? 'Inizio'
+                        : DateFormat('dd/MM/yy HH:mm').format(_startDate!)),
                     onPressed: () => _pickDateTime(true),
                   ),
                 ),
@@ -280,7 +324,9 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
                 Expanded(
                   child: ElevatedButton.icon(
                     icon: const Icon(Icons.calendar_month_outlined),
-                    label: Text(_endDate == null ? 'Fine' : DateFormat('dd/MM/yy HH:mm').format(_endDate!)),
+                    label: Text(_endDate == null
+                        ? 'Fine'
+                        : DateFormat('dd/MM/yy HH:mm').format(_endDate!)),
                     onPressed: () => _pickDateTime(false),
                   ),
                 ),
@@ -289,24 +335,30 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
             const SizedBox(height: 16),
             CheckboxListTile(
               title: const Text('Prevede la divisione in gruppi?'),
-              subtitle: const Text('Seleziona per smistare i partecipanti in sottogruppi'),
+              subtitle: const Text(
+                  'Seleziona per smistare i partecipanti in sottogruppi'),
               value: _hasGroups,
               onChanged: (val) => setState(() => _hasGroups = val ?? false),
               controlAffinity: ListTileControlAffinity.leading,
               contentPadding: EdgeInsets.zero,
             ),
             const SizedBox(height: 16),
-            const Text('Destinatari', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            const Text('Destinatari',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
-            
             Card(
               child: ListTile(
                 leading: const Icon(Icons.people),
-                title: Text(_targetSelection.branches.isEmpty && _targetSelection.roles.isEmpty && _targetSelection.squads.isEmpty && _targetSelection.users.isEmpty
-                    ? 'Tutto il gruppo (o default)'
-                    : 'Selezione personalizzata'),
+                title: Text(
+                  _targetSelection.branches.isEmpty &&
+                          _targetSelection.roles.isEmpty &&
+                          _targetSelection.squads.isEmpty &&
+                          _targetSelection.users.isEmpty
+                      ? 'Tutto il gruppo (o default)'
+                      : 'Selezione personalizzata',
+                ),
                 subtitle: Text(
-                  'Branche: ${_targetSelection.branches.length} | Ruoli: ${_targetSelection.roles.length} | Squadriglie: ${_targetSelection.squads.length} | Utenti Singoli: ${_targetSelection.users.length}'
+                  'Branche: ${_targetSelection.branches.length} | Ruoli: ${_targetSelection.roles.length} | Squadriglie: ${_targetSelection.squads.length} | Utenti Singoli: ${_targetSelection.users.length}',
                 ),
                 trailing: const Icon(Icons.edit),
                 onTap: () async {
@@ -316,7 +368,7 @@ class _EventCreationScreenState extends ConsumerState<EventCreationScreen> {
                       initialSelection: _targetSelection,
                       userRole: role ?? 'socio',
                       userBranch: branch ?? '',
-                      userSquad: profile['squad_name'] ?? '',
+                      userSquad: profile['squad_name'] as String? ?? '',
                       canCreateGroupEvents: canCreateGroup,
                     ),
                   );

@@ -1,17 +1,28 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import '../../events/models/event_model.dart';
-import '../../events/providers/events_provider.dart';
-import '../../auth/providers/auth_provider.dart';
-import '../../events/providers/event_payments_provider.dart';
-import '../../../core/theme/app_colors.dart';
 
+// Project imports:
+import 'package:scouting_app/core/theme/app_colors.dart';
+import 'package:scouting_app/features/auth/providers/auth_provider.dart';
+import 'package:scouting_app/features/events/models/event_model.dart';
+import 'package:scouting_app/features/events/providers/event_payments_provider.dart';
+import 'package:scouting_app/features/events/providers/events_provider.dart';
+
+/// Screen displaying detailed information about an event.
 class EventDetailScreen extends ConsumerStatefulWidget {
-  final EventModel event;
+  /// Creates an [EventDetailScreen] widget.
+  const EventDetailScreen({
+    required this.event,
+    super.key,
+  });
 
-  const EventDetailScreen({super.key, required this.event});
+  /// The event to display details for.
+  final EventModel event;
 
   @override
   ConsumerState<EventDetailScreen> createState() => _EventDetailScreenState();
@@ -33,7 +44,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
     final tabCount = isCapo ? (hasFee ? 3 : 2) : 1;
 
     // Recreate controller if tab count or isCapo changed
-    if (_tabController == null || _lastTabCount != tabCount || _lastIsCapo != isCapo) {
+    if (_tabController == null ||
+        _lastTabCount != tabCount ||
+        _lastIsCapo != isCapo) {
       _tabController?.dispose();
       _tabController = TabController(length: tabCount, vsync: this);
       _lastTabCount = tabCount;
@@ -84,16 +97,21 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
   /// Maps branch names to their corresponding colors
   List<Color> _mapBranchesToColors(List<String> branches) {
     final colors = <Color>[];
-    final normalizedBranches = branches.map((b) => b.toLowerCase().trim()).toList();
+    final normalizedBranches =
+        branches.map((b) => b.toLowerCase().trim()).toList();
 
     for (final branch in normalizedBranches) {
       if (branch == 'branco') {
         colors.add(AppColors.brancoYellow);
       } else if (branch == 'reparto') {
         colors.add(AppColors.repartoGreen);
-      } else if (branch == 'clan' || branch == 'fuoco' || branch == 'clan/fuoco') {
+      } else if (branch == 'clan' ||
+          branch == 'fuoco' ||
+          branch == 'clan/fuoco') {
         colors.add(AppColors.clanRed);
-      } else if (branch == 'comunità capi' || branch == 'coca' || branch == 'co.ca.') {
+      } else if (branch == 'comunità capi' ||
+          branch == 'coca' ||
+          branch == 'co.ca.') {
         colors.add(AppColors.cocaPurple);
       }
       // Nota: 'gruppo' non viene mappato qui - viene gestito in _getBranchBackgroundColor
@@ -109,7 +127,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
       return Theme.of(context).colorScheme.surface;
     }
 
-    int r = 0, g = 0, b = 0;
+    var r = 0;
+    var g = 0;
+    var b = 0;
 
     for (final color in colors) {
       r += color.r.toInt();
@@ -127,9 +147,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
   }
 
   /// Formats branch names for display in event tiles
-  /// - All 4 branches → "Gruppo"
-  /// - Single branch → short name (e.g., "Co.Ca.", "Branco")
-  /// - Multiple branches → comma-separated short names
+  /// - All 4 branches -> "Gruppo"
+  /// - Single branch -> short name (e.g., "Co.Ca.", "Branco")
+  /// - Multiple branches -> comma-separated short names
   String _formatBranchLabel(List<String> branches) {
     if (branches.isEmpty) return 'Evento';
 
@@ -138,8 +158,12 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
     // Check if all 4 branches are present (Gruppo)
     final hasBranco = normalized.contains('branco');
     final hasReparto = normalized.contains('reparto');
-    final hasClan = normalized.contains('clan') || normalized.contains('fuoco') || normalized.contains('clan/fuoco');
-    final hasCoca = normalized.contains('comunità capi') || normalized.contains('coca') || normalized.contains('co.ca.');
+    final hasClan = normalized.contains('clan') ||
+        normalized.contains('fuoco') ||
+        normalized.contains('clan/fuoco');
+    final hasCoca = normalized.contains('comunità capi') ||
+        normalized.contains('coca') ||
+        normalized.contains('co.ca.');
 
     if (hasBranco && hasReparto && hasClan && hasCoca) {
       return 'Gruppo';
@@ -152,9 +176,13 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
         shortNames.add('Branco');
       } else if (branch == 'reparto') {
         shortNames.add('Reparto');
-      } else if (branch == 'clan' || branch == 'fuoco' || branch == 'clan/fuoco') {
+      } else if (branch == 'clan' ||
+          branch == 'fuoco' ||
+          branch == 'clan/fuoco') {
         shortNames.add('Clan');
-      } else if (branch == 'comunità capi' || branch == 'coca' || branch == 'co.ca.') {
+      } else if (branch == 'comunità capi' ||
+          branch == 'coca' ||
+          branch == 'co.ca.') {
         shortNames.add('Co.Ca.');
       }
     }
@@ -170,12 +198,12 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
 
     if (colors.isEmpty) return Colors.grey;
 
-    // Single branch → use that branch's color
+    // Single branch -> use that branch's color
     if (colors.length == 1) {
       return colors.first;
     }
 
-    // All 4 branches (Gruppo) → purple
+    // All 4 branches (Gruppo) -> purple
     final hasBranco = colors.contains(AppColors.brancoYellow);
     final hasReparto = colors.contains(AppColors.repartoGreen);
     final hasClan = colors.contains(AppColors.clanRed);
@@ -185,7 +213,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
       return AppColors.cocaPurple;
     }
 
-    // Multiple branches → blend
+    // Multiple branches -> blend
     return _blendColors(colors);
   }
 
@@ -194,9 +222,11 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
     final profile = ref.watch(authProvider).profile;
     final role = profile?['role'] ?? 'socio';
     final isCapo = role == 'capo' || role == 'capo gruppo';
-    final isCreator = profile != null && widget.event.createdBy == profile['id'];
+    final isCreator =
+        profile != null && widget.event.createdBy == profile['id'];
 
-    final branchBackgroundColor = _getBranchBackgroundColor(widget.event.targetBranches);
+    final branchBackgroundColor =
+        _getBranchBackgroundColor(widget.event.targetBranches);
     final hasFee = widget.event.fee != null;
 
     // Per i capi: se c'è una quota mostriamo 3 tab, altrimenti 2 (Dettagli + Presenze)
@@ -232,7 +262,10 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                 background: Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      colors: [branchBackgroundColor, branchBackgroundColor.withValues(alpha: 0.7)],
+                      colors: [
+                        branchBackgroundColor,
+                        branchBackgroundColor.withValues(alpha: 0.7)
+                      ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
@@ -252,37 +285,48 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                     icon: const Icon(Icons.more_vert, color: Colors.white),
                     onSelected: (value) async {
                       if (value == 'edit') {
-                        context.push('/events/edit', extra: widget.event);
+                        await context.push('/events/edit', extra: widget.event);
                       } else if (value == 'delete') {
                         final confirm = await showDialog<bool>(
                           context: context,
                           builder: (ctx) => AlertDialog(
                             title: const Text('Elimina evento'),
-                            content: const Text('Sei sicuro di voler eliminare questo evento?'),
+                            content: const Text(
+                                'Sei sicuro di voler eliminare questo evento?'),
                             actions: [
-                              TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Annulla')),
+                              TextButton(
+                                  onPressed: () => Navigator.pop(ctx, false),
+                                  child: const Text('Annulla')),
                               TextButton(
                                 onPressed: () => Navigator.pop(ctx, true),
-                                child: const Text('Elimina', style: TextStyle(color: Colors.red)),
+                                child: const Text('Elimina',
+                                    style: TextStyle(color: Colors.red)),
                               ),
                             ],
                           ),
                         );
-                        if (confirm == true && mounted) {
-                          await ref.read(eventsProvider.notifier).deleteEvent(widget.event.id);
+                        if (mounted && (confirm ?? false)) {
+                          await ref
+                              .read(eventsProvider.notifier)
+                              .deleteEvent(widget.event.id);
                           if (mounted && context.mounted) context.pop();
                         }
                       }
                     },
                     itemBuilder: (_) => [
                       if (isCapo || isCreator)
-                        const PopupMenuItem(value: 'edit', child: ListTile(leading: Icon(Icons.edit), title: Text('Modifica'))),
+                        const PopupMenuItem(
+                            value: 'edit',
+                            child: ListTile(
+                                leading: Icon(Icons.edit),
+                                title: Text('Modifica'))),
                       if (isCapo || isCreator)
                         const PopupMenuItem(
                           value: 'delete',
                           child: ListTile(
                             leading: Icon(Icons.delete, color: Colors.red),
-                            title: Text('Elimina', style: TextStyle(color: Colors.red)),
+                            title: Text('Elimina',
+                                style: TextStyle(color: Colors.red)),
                           ),
                         ),
                     ],
@@ -290,7 +334,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
               ],
               bottom: isCapo
                   ? PreferredSize(
-                      preferredSize: const Size.fromHeight(48.0),
+                      preferredSize: const Size.fromHeight(48),
                       child: ColoredBox(
                         color: branchBackgroundColor,
                         child: TabBar(
@@ -328,7 +372,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
     final timeFormat = DateFormat('HH:mm');
     final role = profile?['role'] ?? 'socio';
     final isAdult = profile?['is_adult'] == true;
-    final canConfirm = isAdult || role == 'socio'; // tutti i soci maggiorenni possono confermare
+    final canConfirm = isAdult ||
+        role == 'socio'; // tutti i soci maggiorenni possono confermare
 
     final branchLabel = _formatBranchLabel(e.targetBranches);
     final branchColor = _getBranchLabelColor(e.targetBranches);
@@ -353,7 +398,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                 _infoCard(
                   icon: Icons.calendar_today,
                   title: 'Data e orario',
-                  content: '${dateFormat.format(e.startDate)}\n${timeFormat.format(e.startDate)} – ${timeFormat.format(e.endDate)}',
+                  content:
+                      '${dateFormat.format(e.startDate)}\n${timeFormat.format(e.startDate)} – ${timeFormat.format(e.endDate)}',
                 ),
 
                 // Luogo
@@ -389,7 +435,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                   ),
 
                 // Target (solo capi)
-                if (profile != null && (profile['role'] == 'capo' || profile['role'] == 'capo gruppo')) ...[
+                if (profile != null &&
+                    (profile['role'] == 'capo' ||
+                        profile['role'] == 'capo gruppo')) ...[
                   if (e.targetBranches.isNotEmpty)
                     _infoCard(
                       icon: Icons.groups,
@@ -413,19 +461,25 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   const SizedBox(height: 10),
-                  _AttendanceConfirmationWidget(event: widget.event, profile: profile),
+                  _AttendanceConfirmationWidget(
+                      event: widget.event, profile: profile),
                 ],
 
                 const SizedBox(height: 20),
 
                 // Pulsante gestione logistica (solo capi)
-                // Solo i capi possono aggiungere/rimuovere membri del gruppo logistica
-                if (profile != null && (profile['role'] == 'capo' || profile['role'] == 'capo gruppo')) ...[
-                  if (e.logisticsUserIds.isNotEmpty || profile['role'] == 'capo' || profile['role'] == 'capo gruppo')
+                // Solo i capi possono aggiungere/rimuovere membri del gruppo logistico
+                if (profile != null &&
+                    (profile['role'] == 'capo' ||
+                        profile['role'] == 'capo gruppo')) ...[
+                  if (e.logisticsUserIds.isNotEmpty ||
+                      profile['role'] == 'capo' ||
+                      profile['role'] == 'capo gruppo')
                     OutlinedButton.icon(
                       icon: const Icon(Icons.local_shipping, size: 20),
                       label: const Text('Gestisci Logistica'),
-                      onPressed: () => context.push('/events/logistics', extra: e),
+                      onPressed: () =>
+                          context.push('/events/logistics', extra: e),
                     ),
                 ],
 
@@ -436,15 +490,17 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                   if (profile != null &&
                       (profile['role'] == 'capo' ||
                           profile['role'] == 'capo gruppo' ||
-                          (e.isLogisticsMember(profile['id'])))) ...[
+                          (e.isLogisticsMember(profile['id'] as String)))) ...[
                     ElevatedButton.icon(
                       icon: const Icon(Icons.euro),
                       label: const Text('Gestisci Quote'),
-                      onPressed: () => context.push('/events/payments', extra: e),
+                      onPressed: () =>
+                          context.push('/events/payments', extra: e),
                     ),
                   ] else ...[
                     // Socio: mostra solo il suo stato pagamento
-                    _SocioPaymentStatusWidget(event: widget.event, profile: profile),
+                    _SocioPaymentStatusWidget(
+                        event: widget.event, profile: profile),
                   ],
                 ],
               ]),
@@ -457,7 +513,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
 
   // ─── TAB PRESENZE (solo capi) ─────────────────────────────────────────────
 
-  Widget _buildAttendanceTab(BuildContext context, Map<String, dynamic>? profile) {
+  Widget _buildAttendanceTab(
+      BuildContext context, Map<String, dynamic>? profile) {
     final paymentsAsync = ref.watch(eventPaymentsProvider(widget.event));
 
     return paymentsAsync.when(
@@ -468,7 +525,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
             builder: (context) => CustomScrollView(
               slivers: [
                 SliverOverlapInjector(
-                  handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
+                  handle:
+                      NestedScrollView.sliverOverlapAbsorberHandleFor(context),
                 ),
                 const SliverFillRemaining(
                   child: Center(child: Text('Nessun partecipante registrato.')),
@@ -478,8 +536,10 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
           );
         }
 
-        final present = participants.where((p) => p['actual_present'] == true).length;
-        final absent = participants.where((p) => p['actual_present'] == false).length;
+        final present =
+            participants.where((p) => p['actual_present'] == true).length;
+        final absent =
+            participants.where((p) => p['actual_present'] == false).length;
         final pending = participants.length - present - absent;
 
         return Builder(
@@ -487,7 +547,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
             key: const PageStorageKey('attendance'),
             slivers: [
               SliverOverlapInjector(
-                handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
+                handle:
+                    NestedScrollView.sliverOverlapAbsorberHandleFor(context),
               ),
               SliverToBoxAdapter(
                 child: Padding(
@@ -507,7 +568,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                 delegate: SliverChildBuilderDelegate(
                   (context, index) {
                     final p = participants[index];
-                    final nome = '${p['nome'] ?? ''} ${p['cognome'] ?? ''}'.trim();
+                    final nome =
+                        '${p['nome'] ?? ''} ${p['cognome'] ?? ''}'.trim();
                     final isPresent = p['actual_present'];
 
                     return ListTile(
@@ -528,29 +590,38 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                           ),
                         ),
                       ),
-                      title: Text(nome, style: const TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: Text(p['branch'] ?? ''),
+                      title: Text(nome,
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                      subtitle: Text(p['branch'] as String? ?? ''),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
                             icon: Icon(
                               Icons.check_circle,
-                              color: isPresent == true ? Colors.green : Colors.grey.shade300,
+                              color: isPresent == true
+                                  ? Colors.green
+                                  : Colors.grey.shade300,
                             ),
                             onPressed: () => ref
-                                .read(eventPaymentsProvider(widget.event).notifier)
-                                .markAttendance(p['id'], true),
+                                .read(eventPaymentsProvider(widget.event)
+                                    .notifier)
+                                .markAttendance(
+                                    userId: p['id'] as String, present: true),
                             tooltip: 'Presente',
                           ),
                           IconButton(
                             icon: Icon(
                               Icons.cancel,
-                              color: isPresent == false ? Colors.red : Colors.grey.shade300,
+                              color: isPresent == false
+                                  ? Colors.red
+                                  : Colors.grey.shade300,
                             ),
                             onPressed: () => ref
-                                .read(eventPaymentsProvider(widget.event).notifier)
-                                .markAttendance(p['id'], false),
+                                .read(eventPaymentsProvider(widget.event)
+                                    .notifier)
+                                .markAttendance(
+                                    userId: p['id'] as String, present: false),
                             tooltip: 'Assente',
                           ),
                         ],
@@ -593,7 +664,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
 
   // ─── TAB QUOTE (solo capi) ────────────────────────────────────────────────
 
-  Widget _buildPaymentsTab(BuildContext context, Map<String, dynamic>? profile) {
+  Widget _buildPaymentsTab(
+      BuildContext context, Map<String, dynamic>? profile) {
     return Builder(
       builder: (context) => CustomScrollView(
         slivers: [
@@ -607,7 +679,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                   : ElevatedButton.icon(
                       icon: const Icon(Icons.euro),
                       label: const Text('Apri Gestione Quote'),
-                      onPressed: () => context.push('/events/payments', extra: widget.event),
+                      onPressed: () =>
+                          context.push('/events/payments', extra: widget.event),
                     ),
             ),
           ),
@@ -628,7 +701,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
         leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+        title: Text(title,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
         subtitle: Text(
           content,
           style: TextStyle(
@@ -691,17 +765,23 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
           ),
         ),
         const SizedBox(height: 6),
-        Text(label, style: TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 12)),
+        Text(label,
+            style: TextStyle(
+                color: color, fontWeight: FontWeight.w600, fontSize: 12)),
       ],
     );
   }
 
   IconData _eventTypeIcon(String type) {
     switch (type) {
-      case 'Riunione': return Icons.groups_2;
-      case 'Uscita': return Icons.hiking;
-      case 'Campo': return Icons.cabin;
-      default: return Icons.event;
+      case 'Riunione':
+        return Icons.groups_2;
+      case 'Uscita':
+        return Icons.hiking;
+      case 'Campo':
+        return Icons.cabin;
+      default:
+        return Icons.event;
     }
   }
 }
@@ -709,10 +789,10 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
 // ─── WIDGET CONFERMA PRESENZA ─────────────────────────────────────────────────
 
 class _AttendanceConfirmationWidget extends ConsumerStatefulWidget {
+  const _AttendanceConfirmationWidget(
+      {required this.event, required this.profile});
   final EventModel event;
   final Map<String, dynamic>? profile;
-
-  const _AttendanceConfirmationWidget({required this.event, required this.profile});
 
   @override
   ConsumerState<_AttendanceConfirmationWidget> createState() =>
@@ -738,7 +818,9 @@ class _AttendanceConfirmationWidgetState
                 color: _status == 'confirmed' ? Colors.green : Colors.grey,
                 width: _status == 'confirmed' ? 2 : 1,
               ),
-              backgroundColor: _status == 'confirmed' ? Colors.green.withValues(alpha: 0.1) : null,
+              backgroundColor: _status == 'confirmed'
+                  ? Colors.green.withValues(alpha: 0.1)
+                  : null,
             ),
             onPressed: _loading ? null : () => _setAttendance('confirmed'),
           ),
@@ -754,7 +836,9 @@ class _AttendanceConfirmationWidgetState
                 color: _status == 'declined' ? Colors.red : Colors.grey,
                 width: _status == 'declined' ? 2 : 1,
               ),
-              backgroundColor: _status == 'declined' ? Colors.red.withValues(alpha: 0.1) : null,
+              backgroundColor: _status == 'declined'
+                  ? Colors.red.withValues(alpha: 0.1)
+                  : null,
             ),
             onPressed: _loading ? null : () => _setAttendance('declined'),
           ),
@@ -768,13 +852,13 @@ class _AttendanceConfirmationWidgetState
     try {
       final userId = widget.profile?['id'] as String?;
       if (userId == null) return;
-      
+
       await ref
           .read(eventPaymentsProvider(widget.event).notifier)
-          .confirmAttendance(userId, status);
-      
+          .confirmAttendance(userId: userId, status: status);
+
       if (mounted) setState(() => _status = status);
-    } catch (e) {
+    } on Exception catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Errore: $e')),
@@ -789,10 +873,9 @@ class _AttendanceConfirmationWidgetState
 // ─── WIDGET STATO PAGAMENTO SOCIO ────────────────────────────────────────────
 
 class _SocioPaymentStatusWidget extends ConsumerWidget {
+  const _SocioPaymentStatusWidget({required this.event, required this.profile});
   final EventModel event;
   final Map<String, dynamic>? profile;
-
-  const _SocioPaymentStatusWidget({required this.event, required this.profile});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -803,7 +886,8 @@ class _SocioPaymentStatusWidget extends ConsumerWidget {
       data: (data) {
         final participants = data['participants'] as List<Map<String, dynamic>>;
         final userId = profile?['id'] as String?;
-        final myEntry = participants.where((p) => p['id'] == userId).firstOrNull;
+        final myEntry =
+            participants.where((p) => p['id'] == userId).firstOrNull;
 
         if (myEntry == null) return const SizedBox.shrink();
 
@@ -833,7 +917,8 @@ class _SocioPaymentStatusWidget extends ConsumerWidget {
           ),
         );
       },
-      loading: () => const SizedBox(height: 48, child: Center(child: CircularProgressIndicator())),
+      loading: () => const SizedBox(
+          height: 48, child: Center(child: CircularProgressIndicator())),
       error: (_, __) => const SizedBox.shrink(),
     );
   }

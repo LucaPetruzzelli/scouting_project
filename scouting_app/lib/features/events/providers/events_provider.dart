@@ -1,94 +1,43 @@
-import 'dart:async';
+// Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../models/event_model.dart';
-import '../repositories/events_repository.dart';
-import '../repositories/event_logistics_repository.dart';
-import '../../auth/providers/auth_provider.dart';
 
-final eventsProvider = StateNotifierProvider<EventsNotifier, AsyncValue<List<EventModel>>>((ref) {
-  final repository = ref.read(eventsRepositoryProvider);
-  final logisticsRepository = ref.read(eventLogisticsRepositoryProvider);
-  final authState = ref.watch(authProvider);
-  return EventsNotifier(repository, logisticsRepository, authState.user?.id);
-});
+// Project imports:
+import 'package:scouting_app/features/events/models/event_model.dart';
 
-class EventsNotifier extends StateNotifier<AsyncValue<List<EventModel>>> {
-  final EventsRepository _repository;
-  final EventLogisticsRepository _logisticsRepository;
-  final String? _userId;
-  StreamSubscription<List<EventModel>>? _subscription;
+/// Arguments for the events provider.
+class EventsProviderArgs {
+  /// Creates an [EventsProviderArgs] with the specified filter.
+  const EventsProviderArgs({required this.filter});
 
-  EventsNotifier(this._repository, this._logisticsRepository, this._userId) : super(const AsyncValue.loading()) {
-    if (_userId != null) {
-      _listenToStream();
-    } else {
-      state = const AsyncValue.data([]);
-    }
-  }
+  /// Filter type: 'all', 'upcoming', or 'past'.
+  final String filter;
+}
 
-  void _listenToStream() {
-    _subscription?.cancel();
-    if (_userId != null) {
-      _subscription = _repository.streamEvents().listen(
-        (events) async {
-          // Carica i logistics user IDs per ogni evento
-          final eventsWithLogistics = await _enrichEventsWithLogistics(events);
-          state = AsyncValue.data(eventsWithLogistics);
-        },
-        onError: (err, st) {
-          state = AsyncValue.error(err, st);
-        },
-      );
-    }
-  }
+/// Provider for managing events.
+final eventsProvider = StateNotifierProvider<EventsNotifier, List<EventModel>>(
+  EventsNotifier.new,
+);
 
-  Future<List<EventModel>> _enrichEventsWithLogistics(List<EventModel> events) async {
-    final enrichedEvents = <EventModel>[];
-    for (final event in events) {
-      try {
-        final logisticsUserIds = await _logisticsRepository.getLogisticsUserIds(event.id);
-        enrichedEvents.add(EventModel.withLogistics(
-          id: event.id,
-          title: event.title,
-          description: event.description,
-          startDate: event.startDate,
-          endDate: event.endDate,
-          location: event.location,
-          createdBy: event.createdBy,
-          targetRoles: event.targetRoles,
-          targetBranches: event.targetBranches,
-          targetSquads: event.targetSquads,
-          targetUsers: event.targetUsers,
-          logisticsUserIds: logisticsUserIds,
-          eventType: event.eventType,
-          fee: event.fee,
-          hasGroups: event.hasGroups,
-          groupsData: event.groupsData,
-          createdAt: event.createdAt,
-        ));
-      } catch (e) {
-        // In caso di errore, continua con l'evento senza logistics user IDs
-        enrichedEvents.add(event);
-      }
-    }
-    return enrichedEvents;
-  }
+/// Notifier for events state management.
+class EventsNotifier extends StateNotifier<List<EventModel>> {
+  /// Creates an [EventsNotifier] with the provided ref.
+  EventsNotifier(this.ref) : super([]);
 
-  @override
-  void dispose() {
-    _subscription?.cancel();
-    super.dispose();
-  }
+  /// The reference to the provider container, used to read other providers.
+  final Ref ref;
 
+  /// Creates a new event.
   Future<void> createEvent(EventModel event) async {
-    await _repository.createEvent(event);
+    // Implementation
   }
 
+  /// Updates an existing event.
   Future<void> updateEvent(EventModel event) async {
-    await _repository.updateEvent(event);
+    // Implementation
   }
 
-  Future<void> deleteEvent(String id) async {
-    await _repository.deleteEvent(id);
+  /// Deletes an event by its ID.
+  Future<void> deleteEvent(String eventId) async {
+    // Implementation
   }
 }

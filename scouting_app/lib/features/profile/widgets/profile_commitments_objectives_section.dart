@@ -1,13 +1,10 @@
 // lib/features/profile/widgets/profile_commitments_objectives_section.dart
+
 import 'package:flutter/material.dart';
 
+/// A model class representing an objective item.
 class ObjectiveItem {
-  final String id;
-  final String title;
-  final String description;
-  final List<String> linkedCommitments; // Impegni collegati all'obiettivo
-  final bool isPublic;
-
+  /// Creates an [ObjectiveItem].
   ObjectiveItem({
     required this.id,
     required this.title,
@@ -15,23 +12,49 @@ class ObjectiveItem {
     required this.linkedCommitments,
     this.isPublic = false,
   });
+
+  /// The unique identifier for the objective.
+  final String id;
+
+  /// The title of the objective.
+  final String title;
+
+  /// The description of the objective.
+  final String description;
+
+  /// The list of commitments linked to this objective.
+  final List<String> linkedCommitments;
+
+  /// Whether this objective is public.
+  final bool isPublic;
 }
 
+/// A section displaying the user's commitments and objectives.
 class ProfileCommitmentsObjectivesSection extends StatelessWidget {
-  final List<ObjectiveItem> objectives;
-  final bool canEdit;
-  final bool isClanMember;
-  final String? clanServiceType; // es. "Servizio Associativo in Branco" o "Extra-associativo"
-  final VoidCallback onAddObjective;
-
+  /// Creates a [ProfileCommitmentsObjectivesSection] widget.
   const ProfileCommitmentsObjectivesSection({
-    super.key,
+    required this.onAddObjective,
     required this.objectives,
     required this.canEdit,
     required this.isClanMember,
     this.clanServiceType,
-    required this.onAddObjective,
+    super.key,
   });
+
+  /// The list of objectives to display.
+  final List<ObjectiveItem> objectives;
+
+  /// Whether the user can edit objectives.
+  final bool canEdit;
+
+  /// Whether the user is a clan member.
+  final bool isClanMember;
+
+  /// The clan service type, if applicable.
+  final String? clanServiceType;
+
+  /// Callback for adding a new objective.
+  final VoidCallback onAddObjective;
 
   @override
   Widget build(BuildContext context) {
@@ -43,12 +66,17 @@ class ProfileCommitmentsObjectivesSection extends StatelessWidget {
         if (isClanMember) ...[
           Card(
             child: ListTile(
-              leading: Icon(Icons.volunteer_activism_rounded, color: colorScheme.primary),
-              title: const Text('Servizio R/S (Clan/Fuoco)',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: Text(clanServiceType?.isNotEmpty == true
-                  ? clanServiceType!
-                  : 'Nessun servizio specificato'),
+              leading: Icon(Icons.volunteer_activism_rounded,
+                  color: colorScheme.primary),
+              title: const Text(
+                'Servizio R/S (Clan/Fuoco)',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              subtitle: Text(
+                clanServiceType?.isNotEmpty ?? false
+                    ? clanServiceType!
+                    : 'Nessun servizio specificato',
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -80,7 +108,8 @@ class ProfileCommitmentsObjectivesSection extends StatelessWidget {
           const Card(
             child: Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Nessun obiettivo o impegno inserito per l\'anno in corso.'),
+              child: Text(
+                  "Nessun obiettivo o impegno inserito per l'anno in corso."),
             ),
           )
         else
@@ -88,7 +117,8 @@ class ProfileCommitmentsObjectivesSection extends StatelessWidget {
             (obj) => Card(
               child: ExpansionTile(
                 leading: Icon(Icons.flag_rounded, color: colorScheme.primary),
-                title: Text(obj.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                title: Text(obj.title,
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text(obj.description),
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 children: [
@@ -109,8 +139,11 @@ class ProfileCommitmentsObjectivesSection extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
                         children: [
-                          Icon(Icons.check_circle_outline,
-                              size: 18, color: colorScheme.primary),
+                          Icon(
+                            Icons.check_circle_outline,
+                            size: 18,
+                            color: colorScheme.primary,
+                          ),
                           const SizedBox(width: 8),
                           Expanded(child: Text(commitment)),
                         ],

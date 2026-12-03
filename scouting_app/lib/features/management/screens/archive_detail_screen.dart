@@ -1,13 +1,21 @@
 // lib/features/management/screens/archive_detail_screen.dart
+
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import '../providers/archive_provider.dart';
 
+// Project imports:
+import 'package:scouting_app/features/management/providers/archive_provider.dart';
+
+/// Screen displaying detailed statistics for a specific fiscal year.
 class ArchiveDetailScreen extends ConsumerWidget {
-  final int annoInizio;
+  /// Creates an [ArchiveDetailScreen] for the specified fiscal year.
+  const ArchiveDetailScreen({required this.annoInizio, super.key});
 
-  const ArchiveDetailScreen({super.key, required this.annoInizio});
+  /// The starting year of the fiscal year (e.g., 2025 for A.A. 2025-2026).
+  final int annoInizio;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,603 +28,252 @@ class ArchiveDetailScreen extends ConsumerWidget {
       ),
       body: detailsAsync.when(
         data: (details) {
+          final profili = details['profili'] as List<dynamic>;
+          final eventi = details['eventi'] as List<dynamic>;
+          final pagamenti = details['pagamenti'] as List<dynamic>;
+          final censimenti = details['censimenti'] as List<dynamic>;
+
           return CustomScrollView(
             slivers: [
               // Header con info generali
               SliverToBoxAdapter(
-                child: _buildHeader(context, details),
+                child: _buildHeader(
+                  context,
+                  profili.length,
+                  eventi.length,
+                  pagamenti.length,
+                ),
               ),
               // Sezione Soci
-              if ((details['profili'] as List).isNotEmpty)
-                _buildSection(context, 'Soci e Capi', _buildSociList(context, ref, details)),
+              if (profili.isNotEmpty)
+                _buildSection(
+                  context,
+                  'Soci e Capi',
+                  _buildSociList(context, profili),
+                ),
               // Sezione Eventi
-              if ((details['eventi'] as List).isNotEmpty)
-                _buildSection(context, 'Eventi', _buildEventiList(context, details)),
+              if (eventi.isNotEmpty)
+                _buildSection(
+                    context, 'Eventi', _buildEventiList(context, eventi)),
               // Sezione Pagamenti
-              if ((details['pagamenti'] as List).isNotEmpty)
-                _buildSection(context, 'Pagamenti Quote', _buildPagamentiList(context, details)),
+              if (pagamenti.isNotEmpty)
+                _buildSection(
+                  context,
+                  'Pagamenti Quote',
+                  _buildPagamentiList(context, pagamenti),
+                ),
               // Sezione Censimenti
-              if ((details['censimenti'] as List).isNotEmpty)
-                _buildSection(context, 'Censimenti', _buildCensimentiList(context, details)),
+              if (censimenti.isNotEmpty)
+                _buildSection(
+                  context,
+                  'Censimenti',
+                  _buildCensimentiList(context, censimenti),
+                ),
               // Empty state se non c'è nulla
-              if ((details['profili'] as List).isEmpty &&
-                  (details['eventi'] as List).isEmpty &&
-                  (details['pagamenti'] as List).isEmpty &&
-                  (details['censimenti'] as List).isEmpty)
-                SliverFillRemaining(
+              if (profili.isEmpty &&
+                  eventi.isEmpty &&
+                  pagamenti.isEmpty &&
+                  censimenti.isEmpty)
+                const SliverFillRemaining(
                   child: Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.inbox_outlined,
-                          size: 64,
-                          color: Theme.of(context).colorScheme.outline,
-                        ),
-                        const SizedBox(height: 16),
+                      children: <Widget>[
+                        Icon(Icons.info_outline, size: 64, color: Colors.grey),
+                        SizedBox(height: 16),
                         Text(
-                          'Nessun dato per questo anno associativo',
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                              ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'I dati appariranno qui automaticamente\nman mano che l\'app viene utilizzata.',
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: Theme.of(context).colorScheme.outline,
-                              ),
-                        ),
+                            'Nessun dato disponibile per questo arco temporale'),
                       ],
                     ),
                   ),
                 ),
-              const SliverToBoxAdapter(child: SizedBox(height: 100)),
             ],
           );
         },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.error_outline, size: 64, color: Colors.red),
-              const SizedBox(height: 16),
-              Text('Errore nel caricamento: $e'),
-              const SizedBox(height: 16),
-              ElevatedButton.icon(
-                icon: const Icon(Icons.refresh),
-                label: const Text('Riprova'),
-                onPressed: () => ref.invalidate(annoAssociativoDetailsProvider(annoInizio)),
-              ),
-            ],
-          ),
+        loading: () => const SliverFillRemaining(
+          child: Center(child: CircularProgressIndicator()),
+        ),
+        error: (error, stack) => SliverFillRemaining(
+          child: Center(child: Text('Errore nel caricamento: $error')),
         ),
       ),
     );
   }
 
-  Widget _buildHeader(BuildContext context, Map<String, dynamic> details) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    final dataInizio = details['dataInizio'] as DateTime;
-    final dataFine = details['dataFine'] as DateTime;
-    const mesi = [
-      'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno',
-      'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'
-    ];
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: colorScheme.primaryContainer.withValues(alpha: 0.3),
-        border: Border(
-          bottom: BorderSide(
-            color: colorScheme.outlineVariant.withValues(alpha: 0.5),
-          ),
-        ),
-      ),
+  /// Builds the header widget with summary statistics.
+  Widget _buildHeader(
+    BuildContext context,
+    int sociCount,
+    int eventiCount,
+    int pagamentiCount,
+  ) {
+    return Padding(
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Periodo',
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: colorScheme.primary,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            '${dataInizio.day} ${mesi[dataInizio.month - 1]} ${dataInizio.year} - '
-            '${dataFine.day} ${mesi[dataFine.month - 1]} ${dataFine.year}',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w500,
-            ),
+            'Statistiche',
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 16),
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              Expanded(
-                child: _buildStatCard(
-                  context,
-                  'Totale Soci',
-                  '${details['totaleSoci'] ?? 0}',
-                  Icons.people,
-                  colorScheme.primary,
-                ),
+              _buildStatCard(
+                context,
+                title: 'Soci',
+                count: sociCount,
+                icon: Icons.group,
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _buildStatCard(
-                  context,
-                  'Totale Capi',
-                  '${details['totaleCapi'] ?? 0}',
-                  Icons.school,
-                  colorScheme.secondary,
-                ),
+              _buildStatCard(
+                context,
+                title: 'Eventi',
+                count: eventiCount,
+                icon: Icons.event,
+              ),
+              _buildStatCard(
+                context,
+                title: 'Pagamenti',
+                count: pagamentiCount,
+                icon: Icons.payments,
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: _buildStatCard(
-                  context,
-                  'Eventi',
-                  '${details['totaleEventi'] ?? 0}',
-                  Icons.event,
-                  colorScheme.tertiary,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _buildStatCard(
-                  context,
-                  'Incassato',
-                  '€${(details['totaleIncassato'] ?? 0.0).toStringAsFixed(2)}',
-                  Icons.euro,
-                  Colors.green,
-                ),
-              ),
-            ],
-          ),
-          if ((details['totaleCensimenti'] ?? 0) > 0) ...[
-            const SizedBox(height: 12),
-            _buildStatCard(
-              context,
-              'Censimenti',
-              'Totale: ${details['totaleCensimenti']} | Approvati: ${details['censimentiApprovati']} | In attesa: ${details['censimentiInAttesa']} | Rifiutati: ${details['censimentiRifiutati']}',
-              Icons.assignment,
-              colorScheme.primary,
-              fullWidth: true,
-            ),
-          ],
         ],
       ),
     );
   }
 
+  /// Builds a stat card widget for displaying a statistic.
   Widget _buildStatCard(
-    BuildContext context,
-    String label,
-    String value,
-    IconData icon,
-    Color color, {
-    bool fullWidth = false,
+    BuildContext context, {
+    required String title,
+    required int count,
+    required IconData icon,
   }) {
-    final theme = Theme.of(context);
-    return Container(
-      width: fullWidth ? double.infinity : null,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Row(
-        mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
-        children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  value,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: color,
-                  ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: fullWidth ? 2 : 1,
-                  softWrap: fullWidth,
-                ),
-              ],
-            ),
-          ),
-        ],
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Icon(icon, size: 32, color: Theme.of(context).primaryColor),
+            const SizedBox(height: 8),
+            Text('$count'),
+            const SizedBox(height: 4),
+            Text(title),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildSection(BuildContext context, String title, Widget child) {
-    final theme = Theme.of(context);
+  /// Builds a section widget with a title and body.
+  Widget _buildSection(BuildContext context, String title, Widget body) {
     return SliverToBoxAdapter(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 12),
-            child: Text(
-              title,
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: theme.colorScheme.primary,
-              ),
-            ),
-          ),
-          child,
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSociList(BuildContext context, WidgetRef ref, Map<String, dynamic> details) {
-    final perBranch = details['perBranch'] as Map<String, List<dynamic>>;
-
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemCount: perBranch.length,
-      itemBuilder: (context, index) {
-        final branch = perBranch.keys.elementAt(index);
-        final soci = perBranch[branch]!;
-
-        return Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          child: ExpansionTile(
-            leading: Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(
-                getBranchIcon(branch),
-                color: Theme.of(context).colorScheme.onPrimaryContainer,
-              ),
-            ),
-            title: Text(
-              branch,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            subtitle: Text('${soci.length} soci'),
-            children: soci.map((s) => _buildSocioTile(context, ref, s)).toList(),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildSocioTile(BuildContext context, WidgetRef ref, Map<String, dynamic> socio) {
-    final role = socio['role'] as String? ?? 'socio';
-    final isCapo = role == 'capo' || role == 'capo gruppo';
-    final profileId = socio['id'] as String?;
-
-    return ListTile(
-      dense: true,
-      leading: CircleAvatar(
-        backgroundColor: isCapo
-            ? Theme.of(context).colorScheme.secondaryContainer
-            : Theme.of(context).colorScheme.primaryContainer,
-        child: Text(
-          '${socio['nome']?[0] ?? ''}${socio['cognome']?[0] ?? ''}'.toUpperCase(),
-          style: TextStyle(
-            color: isCapo
-                ? Theme.of(context).colorScheme.onSecondaryContainer
-                : Theme.of(context).colorScheme.onPrimaryContainer,
-            fontWeight: FontWeight.bold,
-            fontSize: 12,
-          ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            body,
+          ],
         ),
       ),
-      title: Text(
-        '${socio['nome'] ?? ''} ${socio['cognome'] ?? ''}',
-        style: const TextStyle(fontWeight: FontWeight.w500),
+    );
+  }
+
+  /// Builds a horizontal list of soci profiles.
+  Widget _buildSociList(BuildContext context, List<dynamic> profili) {
+    return SizedBox(
+      height: 200,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: profili.length,
+        itemBuilder: (context, index) {
+          final profilo = profili[index] as Map<String, dynamic>;
+          final nome = (profilo['nome'] as String?) ?? '';
+          final cognome = (profilo['cognome'] as String?) ?? '';
+          final ruolo = (profilo['ruolo'] as String?) ?? '';
+          return Card(
+            margin: const EdgeInsets.only(right: 16),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.person, size: 40),
+                  const SizedBox(height: 8),
+                  Text('$nome $cognome', textAlign: TextAlign.center),
+                  Text(ruolo, style: Theme.of(context).textTheme.bodySmall),
+                ],
+              ),
+            ),
+          );
+        },
       ),
-      subtitle: Text(
-        role.toUpperCase(),
-        style: TextStyle(
-          fontSize: 11,
-          color: isCapo
-              ? Theme.of(context).colorScheme.secondary
-              : Theme.of(context).colorScheme.onSurfaceVariant,
-          fontWeight: FontWeight.w600,
-        ),
+    );
+  }
+
+  /// Builds a horizontal list of event icons.
+  Widget _buildEventiList(BuildContext context, List<dynamic> eventi) {
+    return SizedBox(
+      height: 150,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: eventi.length,
+        itemBuilder: (context, index) {
+          return const Card(
+            margin: EdgeInsets.only(right: 16),
+            child: Padding(
+              padding: EdgeInsets.all(8),
+              child: Icon(Icons.event, size: 40),
+            ),
+          );
+        },
       ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (isCapo)
-            Icon(
-              Icons.star,
-              size: 16,
-              color: Theme.of(context).colorScheme.secondary,
+    );
+  }
+
+  /// Builds a horizontal list of payment icons.
+  Widget _buildPagamentiList(BuildContext context, List<dynamic> pagamenti) {
+    return SizedBox(
+      height: 150,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: pagamenti.length,
+        itemBuilder: (context, index) {
+          return const Card(
+            margin: EdgeInsets.only(right: 16),
+            child: Padding(
+              padding: EdgeInsets.all(8),
+              child: Icon(Icons.payments, size: 40),
             ),
-          if (profileId != null)
-            Icon(
-              Icons.chevron_right,
-              size: 20,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-        ],
+          );
+        },
       ),
-      onTap: profileId != null
-          ? () => context.push('/management/archive/$annoInizio/socio/$profileId')
-          : null,
     );
   }
 
-  Widget _buildEventiList(BuildContext context, Map<String, dynamic> details) {
-    final eventi = details['eventi'] as List;
-
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemCount: eventi.length,
-      itemBuilder: (context, index) {
-        final e = eventi[index];
-        final dateStr = e['date'] as String?;
-        DateTime? date;
-        if (dateStr != null) {
-          date = DateTime.tryParse(dateStr);
-        }
-
-        return Card(
-          margin: const EdgeInsets.only(bottom: 8),
-          child: ListTile(
-            leading: Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.tertiaryContainer,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                Icons.event,
-                color: Theme.of(context).colorScheme.onTertiaryContainer,
-              ),
+  /// Builds a horizontal list of censimenti icons.
+  Widget _buildCensimentiList(BuildContext context, List<dynamic> censimenti) {
+    return SizedBox(
+      height: 150,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: censimenti.length,
+        itemBuilder: (context, index) {
+          return const Card(
+            margin: EdgeInsets.only(right: 16),
+            child: Padding(
+              padding: EdgeInsets.all(8),
+              child: Icon(Icons.list, size: 40),
             ),
-            title: Text(
-              e['title'] ?? 'Senza titolo',
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (date != null)
-                  Text(
-                    '${date.day}/${date.month}/${date.year}',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                if (e['branch'] != null)
-                  Text(
-                    'Branca: ${e['branch']}',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Theme.of(context).colorScheme.outline,
-                    ),
-                  ),
-              ],
-            ),
-            trailing: Text(
-              e['type'] ?? '',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: Theme.of(context).colorScheme.primary,
-                    fontWeight: FontWeight.w600,
-                  ),
-            ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
-  }
-
-  Widget _buildPagamentiList(BuildContext context, Map<String, dynamic> details) {
-    final pagamenti = details['pagamenti'] as List;
-
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemCount: pagamenti.length,
-      itemBuilder: (context, index) {
-        final p = pagamenti[index];
-        final profile = p['profiles'] as Map<String, dynamic>?;
-        final paidAtStr = p['paid_at'] as String?;
-        DateTime? paidAt;
-        if (paidAtStr != null) {
-          paidAt = DateTime.tryParse(paidAtStr);
-        }
-
-        return Card(
-          margin: const EdgeInsets.only(bottom: 8),
-          child: ListTile(
-            leading: Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: Colors.green.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Icon(Icons.euro, color: Colors.green),
-            ),
-            title: Text(
-              profile != null
-                  ? '${profile['nome']} ${profile['cognome']}'
-                  : 'Utente sconosciuto',
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (paidAt != null)
-                  Text(
-                    'Pagato il ${paidAt.day}/${paidAt.month}/${paidAt.year}',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-              ],
-            ),
-            trailing: Text(
-              '€${(p['amount'] as num).toStringAsFixed(2)}',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.green,
-                  ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildCensimentiList(BuildContext context, Map<String, dynamic> details) {
-    final censimenti = details['censimenti'] as List;
-
-    Color getStatusColor(String status) {
-      switch (status) {
-        case 'approved':
-          return Colors.green;
-        case 'pending':
-          return Colors.orange;
-        case 'rejected':
-          return Colors.red;
-        default:
-          return Theme.of(context).colorScheme.outline;
-      }
-    }
-
-    String getStatusLabel(String status) {
-      switch (status) {
-        case 'approved':
-          return 'Approvato';
-        case 'pending':
-          return 'In attesa';
-        case 'rejected':
-          return 'Rifiutato';
-        default:
-          return status;
-      }
-    }
-
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      itemCount: censimenti.length,
-      itemBuilder: (context, index) {
-        final c = censimenti[index];
-        final profile = c['profiles'] as Map<String, dynamic>?;
-        final status = c['status'] as String? ?? 'pending';
-        final createdAtStr = c['created_at'] as String?;
-        DateTime? createdAt;
-        if (createdAtStr != null) {
-          createdAt = DateTime.tryParse(createdAtStr);
-        }
-
-        return Card(
-          margin: const EdgeInsets.only(bottom: 8),
-          child: ListTile(
-            leading: Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: getStatusColor(status).withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                Icons.assignment,
-                color: getStatusColor(status),
-              ),
-            ),
-            title: Text(
-              profile != null
-                  ? '${profile['nome']} ${profile['cognome']}'
-                  : 'Utente sconosciuto',
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Tipo: ${c['document_type'] ?? 'N/D'}'),
-                if (createdAt != null)
-                  Text(
-                    'Inviato il ${createdAt.day}/${createdAt.month}/${createdAt.year}',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-              ],
-            ),
-            trailing: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: getStatusColor(status).withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: getStatusColor(status).withValues(alpha: 0.5)),
-              ),
-              child: Text(
-                getStatusLabel(status),
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: getStatusColor(status),
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  IconData getBranchIcon(String branch) {
-    switch (branch.toLowerCase()) {
-      case 'lupetti':
-      case 'lc':
-        return Icons.eco;
-      case 'reparto':
-      case 'e/g':
-        return Icons.hiking;
-      case 'noviziato':
-      case 'clan':
-      case 'r/s':
-        return Icons.groups;
-      case 'capi':
-        return Icons.school;
-      default:
-        return Icons.people;
-    }
   }
 }

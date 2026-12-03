@@ -1,11 +1,19 @@
 // lib/features/management/screens/archive_screen.dart
+
+// Flutter imports:
 import 'package:flutter/material.dart';
+
+// Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../providers/archive_provider.dart';
-import '../models/anno_associativo.dart';
 
+// Project imports:
+import 'package:scouting_app/features/management/models/anno_associativo.dart';
+import 'package:scouting_app/features/management/providers/archive_provider.dart';
+
+/// Screen for managing and viewing archived fiscal years.
 class ArchiveScreen extends ConsumerWidget {
+  /// Creates an [ArchiveScreen] for viewing fiscal years.
   const ArchiveScreen({super.key});
 
   @override
@@ -29,7 +37,7 @@ class ArchiveScreen extends ConsumerWidget {
             separatorBuilder: (_, __) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final anno = anni[index];
-              final isCurrent = anno.annoInizio == currentAnno;
+              final isCurrent = anno.annoInizio == currentAnno.annoInizio;
               return _buildAnnoCard(context, ref, anno, isCurrent);
             },
           );
@@ -55,6 +63,7 @@ class ArchiveScreen extends ConsumerWidget {
     );
   }
 
+  /// Builds the empty state widget when no fiscal years are available.
   Widget _buildEmptyState(BuildContext context) {
     return Center(
       child: Padding(
@@ -69,7 +78,7 @@ class ArchiveScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'Nessun anno associativo nell\'archivio',
+              "Nessun anno associativo nell'archivio",
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -77,7 +86,7 @@ class ArchiveScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'I dati degli anni associativi appariranno qui automaticamente\nman mano che l\'app viene utilizzata.',
+              "I dati degli anni associativi appariranno qui automaticamente\nman mano che l'app viene utilizzata.",
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                     color: Theme.of(context).colorScheme.outline,
                   ),
@@ -85,7 +94,7 @@ class ArchiveScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'L\'anno associativo va da settembre ad agosto.\nL\'anno corrente è sempre visibile.',
+              "L'anno associativo va da settembre ad agosto.\nL'anno corrente è sempre visibile.",
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context).colorScheme.outline,
                   ),
@@ -97,18 +106,28 @@ class ArchiveScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildAnnoCard(BuildContext context, WidgetRef ref, AnnoAssociativo anno, bool isCurrent) {
+  /// Builds an ano card widget for displaying a fiscal year.
+  Widget _buildAnnoCard(
+    BuildContext context,
+    WidgetRef ref,
+    AnnoAssociativo anno,
+    bool isCurrent,
+  ) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
     return Card(
       elevation: isCurrent ? 2 : 1,
-      color: isCurrent ? colorScheme.primaryContainer.withValues(alpha: 0.3) : null,
+      color: isCurrent
+          ? colorScheme.primaryContainer.withValues(alpha: 0.3)
+          : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: isCurrent
             ? BorderSide(color: colorScheme.primary, width: 2)
-            : BorderSide(color: colorScheme.outlineVariant.withValues(alpha: 0.5)),
+            : BorderSide(
+                color: colorScheme.outlineVariant.withValues(alpha: 0.5),
+              ),
       ),
       child: InkWell(
         onTap: anno.hasData || isCurrent
@@ -127,8 +146,10 @@ class ArchiveScreen extends ConsumerWidget {
                   color: isCurrent
                       ? colorScheme.primary.withValues(alpha: 0.15)
                       : anno.hasData
-                          ? colorScheme.secondaryContainer.withValues(alpha: 0.3)
-                          : colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
+                          ? colorScheme.secondaryContainer
+                              .withValues(alpha: 0.3)
+                          : colorScheme.surfaceContainerHighest
+                              .withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Center(
@@ -157,7 +178,9 @@ class ArchiveScreen extends ConsumerWidget {
                             anno.displayName,
                             style: theme.textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.bold,
-                              color: isCurrent ? colorScheme.primary : colorScheme.onSurface,
+                              color: isCurrent
+                                  ? colorScheme.primary
+                                  : colorScheme.onSurface,
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -166,7 +189,10 @@ class ArchiveScreen extends ConsumerWidget {
                         if (isCurrent)
                           Flexible(
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
                                 color: colorScheme.primary,
                                 borderRadius: BorderRadius.circular(12),
@@ -184,7 +210,10 @@ class ArchiveScreen extends ConsumerWidget {
                         else if (!anno.hasData)
                           Flexible(
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
                                 color: colorScheme.surfaceContainerHighest,
                                 borderRadius: BorderRadius.circular(12),
@@ -214,14 +243,21 @@ class ArchiveScreen extends ConsumerWidget {
                         spacing: 12,
                         runSpacing: 4,
                         children: [
-                          if (anno.totaleSoci != null && anno.totaleSoci! > 0)
-                            _buildStatChip(context, Icons.people, '${anno.totaleSoci} soci'),
-                          if (anno.totaleCapi != null && anno.totaleCapi! > 0)
-                            _buildStatChip(context, Icons.school, '${anno.totaleCapi} capi'),
-                          if (anno.totaleEventi != null && anno.totaleEventi! > 0)
-                            _buildStatChip(context, Icons.event, '${anno.totaleEventi} eventi'),
-                          if (anno.totaleQuoteIncassate != null && anno.totaleQuoteIncassate! > 0)
-                            _buildStatChip(context, Icons.euro, '€${anno.totaleQuoteIncassate} incassati'),
+                          if (anno.totaleSoci > 0)
+                            _buildStatChip(context, Icons.people,
+                                '${anno.totaleSoci} soci'),
+                          if (anno.totaleCapi > 0)
+                            _buildStatChip(context, Icons.school,
+                                '${anno.totaleCapi} capi'),
+                          if (anno.totaleEventi > 0)
+                            _buildStatChip(context, Icons.event,
+                                '${anno.totaleEventi} eventi'),
+                          if (anno.totaleQuoteIncassate > 0)
+                            _buildStatChip(
+                              context,
+                              Icons.euro,
+                              '€${anno.totaleQuoteIncassate} incassati',
+                            ),
                         ],
                       ),
                     ],
@@ -249,6 +285,7 @@ class ArchiveScreen extends ConsumerWidget {
     );
   }
 
+  /// Builds a stat chip widget for displaying statistics.
   Widget _buildStatChip(BuildContext context, IconData icon, String label) {
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
@@ -274,10 +311,21 @@ class ArchiveScreen extends ConsumerWidget {
     );
   }
 
+  /// Formats a date for display in the Italian format (dd mm yyyy).
   String _formatDate(DateTime date) {
     const mesi = [
-      'gen', 'feb', 'mar', 'apr', 'mag', 'giu',
-      'lug', 'ago', 'set', 'ott', 'nov', 'dic'
+      'gen',
+      'feb',
+      'mar',
+      'apr',
+      'mag',
+      'giu',
+      'lug',
+      'ago',
+      'set',
+      'ott',
+      'nov',
+      'dic',
     ];
     return '${date.day} ${mesi[date.month - 1]} ${date.year}';
   }

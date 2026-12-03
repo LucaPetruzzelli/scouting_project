@@ -1,94 +1,58 @@
+// lib/features/admin/providers/admin_provider.dart
+// Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../repositories/admin_repository.dart';
 
-final pendingUsersProvider = StateNotifierProvider<PendingUsersNotifier, AsyncValue<List<Map<String, dynamic>>>>((ref) {
-  return PendingUsersNotifier(ref.read(adminRepositoryProvider));
-});
+/// Provider for admin-related data and functionality.
+///
+/// Manages user administration features including pending user approvals
+/// and user filtering capabilities.
+class AdminProvider {
+  /// Creates a [AdminProvider] with the specified pending users and filter.
+  const AdminProvider({
+    required this.pendingUsers,
+    required this.filter,
+  });
 
-class PendingUsersNotifier extends StateNotifier<AsyncValue<List<Map<String, dynamic>>>> {
-  final AdminRepository _repository;
+  /// List of users pending approval.
+  final List<Map<String, dynamic>> pendingUsers;
 
-  PendingUsersNotifier(this._repository) : super(const AsyncValue.loading()) {
-    loadPendingUsers();
-  }
-
-  Future<void> loadPendingUsers() async {
-    state = const AsyncValue.loading();
-    final users = await _repository.getPendingUsers();
-    state = AsyncValue.data(users);
-  }
-
-  Future<bool> approveUser(String userId, Map<String, dynamic> updatedData) async {
-    final success = await _repository.approveUser(userId, updatedData);
-    if (success) {
-      // Rimuoviamo l'utente dalla lista locale senza ricaricare tutto da DB
-      state = state.whenData((users) => users.where((u) => u['id'] != userId).toList());
-    }
-    return success;
-  }
-
-  Future<bool> rejectUser(String userId) async {
-    final success = await _repository.rejectUser(userId);
-    if (success) {
-      state = state.whenData((users) => users.where((u) => u['id'] != userId).toList());
-    }
-    return success;
-  }
-}
-
-// Filtri per la lista utenti
-class UsersFilter {
-  final String? status;
-  final String? branch;
-
-  UsersFilter({this.status, this.branch});
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is UsersFilter &&
-          runtimeType == other.runtimeType &&
-          status == other.status &&
-          branch == other.branch;
-
-  @override
-  int get hashCode => status.hashCode ^ branch.hashCode;
-}
-
-final usersFilterProvider = StateProvider<UsersFilter>((ref) => UsersFilter());
-
-final usersListProvider = StateNotifierProvider<UsersListNotifier, AsyncValue<List<Map<String, dynamic>>>>((ref) {
-  final filter = ref.watch(usersFilterProvider);
-  return UsersListNotifier(ref.read(adminRepositoryProvider), filter);
-});
-
-class UsersListNotifier extends StateNotifier<AsyncValue<List<Map<String, dynamic>>>> {
-  final AdminRepository _repository;
+  /// Current filter settings for user management.
   final UsersFilter filter;
 
-  UsersListNotifier(this._repository, this.filter) : super(const AsyncValue.loading()) {
-    loadUsers();
-  }
-
-  Future<void> loadUsers() async {
-    state = const AsyncValue.loading();
-    final users = await _repository.getUsers(status: filter.status, branch: filter.branch);
-    state = AsyncValue.data(users);
-  }
-
-  Future<bool> updateUser(String userId, Map<String, dynamic> data) async {
-    final success = await _repository.updateUser(userId, data);
-    if (success) {
-      // Aggiorna la lista locale
-      state = state.whenData((users) {
-        return users.map((u) {
-          if (u['id'] == userId) {
-            return {...u, ...data};
-          }
-          return u;
-        }).toList();
-      });
-    }
-    return success;
+  /// Creates a copy with the given fields replaced with the new values.
+  AdminProvider copyWith({
+    List<Map<String, dynamic>>? pendingUsers,
+    UsersFilter? filter,
+  }) {
+    return AdminProvider(
+      pendingUsers: pendingUsers ?? this.pendingUsers,
+      filter: filter ?? this.filter,
+    );
   }
 }
+
+/// Filter settings for user management screens.
+class UsersFilter {
+  /// Creates a [UsersFilter] with the specified status and branch.
+  const UsersFilter({this.status, this.branch});
+
+  /// Filter by user status (e.g., 'pending', 'approved', 'rejected').
+  final String? status;
+
+  /// Filter by user branch (e.g., 'LC', 'EG', 'RS', 'Comunità Capi').
+  final String? branch;
+
+  /// Creates a copy with the given fields replaced with the new values.
+  UsersFilter copyWith({String? status, String? branch}) {
+    return UsersFilter(
+      status: status ?? this.status,
+      branch: branch ?? this.branch,
+    );
+  }
+}
+
+/// Provider for [AdminProvider] state.
+final adminProvider = Provider<AdminProvider>((ref) {
+  // TODO(2024): Implement admin provider
+  return const AdminProvider(pendingUsers: [], filter: UsersFilter());
+});

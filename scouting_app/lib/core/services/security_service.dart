@@ -1,26 +1,36 @@
+// Flutter imports:
 import 'package:flutter/material.dart';
-import 'package:local_auth/local_auth.dart';
+
+// Package imports:
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// Service for managing device-level security features.
+///
+/// Handles local PIN storage, biometric authentication, and MFA verification
+/// for protecting sensitive user data like medical records and PDF signatures.
 class SecurityService {
   static final LocalAuthentication _localAuth = LocalAuthentication();
   static const FlutterSecureStorage _secureStorage = FlutterSecureStorage();
   static const String _pinStorageKey = 'scouting_user_security_pin';
 
-  /// Verifica se l'utente ha almeno un fattore 2FA/MFA verificato su Supabase
-  /// Verifica se l'utente ha almeno un fattore 2FA/MFA verificato su Supabase
+  /// Checks if the user has at least one 2FA/MFA factor verified on Supabase.
+  ///
+  /// Returns `true` if MFA is enabled and verified, `false` otherwise.
   static Future<bool> isMfaEnabled() async {
     final client = Supabase.instance.client;
     try {
       final res = await client.auth.mfa.listFactors();
       return res.all.any((factor) => factor.status == FactorStatus.verified);
-    } catch (_) {
+    } on AuthException {
       return false;
     }
   }
 
-  /// Imposta il PIN locale di 4 o 6 cifre (per genitori, soci maggiorenni e capi)
+  /// Sets the local 4 or 6 digit PIN (for parents, adult members, and leaders).
+  ///
+  /// Throws [ArgumentError] if the PIN length is not 4 or 6 digits.
   static Future<void> setLocalPin(String pin) async {
     if (pin.length != 4 && pin.length != 6) {
       throw ArgumentError('Il PIN deve essere di 4 o 6 cifre.');
@@ -28,16 +38,24 @@ class SecurityService {
     await _secureStorage.write(key: _pinStorageKey, value: pin);
   }
 
+  /// Checks if a local PIN has been set.
+  ///
+  /// Returns `true` if a PIN exists, `false` otherwise.
   static Future<bool> hasLocalPin() async {
     final pin = await _secureStorage.read(key: _pinStorageKey);
     return pin != null && pin.isNotEmpty;
   }
 
-  /// Richiede autenticazione Biometrica o, in alternativa, il PIN locale
-  /// prima di visualizzare o firmare dati sensibili (schede mediche, PDF, allergie)
+  /// Requests biometric or local PIN authentication before viewing/signing sensitive data.
+  ///
+  /// [context] - The build context for showing dialogs.
+  /// [reason] - The localized reason to show in the biometric prompt.
+  ///
+  /// Falls back to PIN dialog if biometric authentication fails or is unavailable.
   static Future<bool> authenticateForSensitiveData(
     BuildContext context, {
-    String reason = 'Autenticati per accedere ai dati sensibili o firmare documenti',
+    String reason =
+        'Autenticati per accedere ai dati sensibili o firmare documenti',
   }) async {
     try {
       final canCheckBiometrics = await _localAuth.canCheckBiometrics;
@@ -47,24 +65,27 @@ class SecurityService {
         final didAuthenticate = await _localAuth.authenticate(
           localizedReason: reason,
           options: const AuthenticationOptions(
-            biometricOnly: false,
             stickyAuth: true,
           ),
         );
         if (didAuthenticate) return true;
       }
-    } catch (_) {
-      // Fallback sul PIN locale in caso di errore o assenza di biometria
+    } on Exception {
+      // Fallback su PIN locale in caso di errore o assenza di biometria
     }
 
     if (!context.mounted) return false;
-    return await _showPinDialog(context);
+    final result = await _showPinDialog(context);
+    return result;
   }
 
+  /// Shows a dialog for PIN entry or creation.
   static Future<bool> _showPinDialog(BuildContext context) async {
     final savedPin = await _secureStorage.read(key: _pinStorageKey);
     final controller = TextEditingController();
     final isCreatingPin = savedPin == null;
+
+    if (!context.mounted) return false;
 
     final result = await showDialog<bool>(
       context: context,
@@ -76,8 +97,11 @@ class SecurityService {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                isCreatingPin ? 'Configura PIN di Sicurezza' : 'Inserisci PIN di Sicurezza',
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                isCreatingPin
+                    ? 'Configura PIN di Sicurezza'
+                    : 'Inserisci PIN di Sicurezza',
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
           ],

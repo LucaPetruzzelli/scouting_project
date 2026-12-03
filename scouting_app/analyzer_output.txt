@@ -1,0 +1,632 @@
+Analyzing scouting_app...
+
+   info - lib\core\services\push_notification_service.dart:8:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\core\services\push_notification_service.dart:8:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\core\services\security_service.dart:87:7 - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check. - use_build_context_synchronously
+   info - lib\core\services\security_service.dart:87:7 - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check. - use_build_context_synchronously
+   info - lib\core\theme\theme_provider.g.dart:16:48 - Unnecessary use of a null check ('!'). Try removing the null check. - unnecessary_null_checks
+   info - lib\core\theme\theme_provider.g.dart:16:48 - Unnecessary use of a null check ('!'). Try removing the null check. - unnecessary_null_checks
+   info - lib\core\theme\theme_provider.g.dart:16:48 - Unnecessary use of a null check ('!'). Try removing the null check. - unnecessary_null_checks
+   info - lib\core\utils\export_service.dart:8:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\core\utils\export_service.dart:8:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\core\utils\export_service.dart:8:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\core\utils\export_service.dart:30:7 - Unnecessary duplication of receiver. Try using a cascade to avoid the duplication. - cascade_invocations
+   info - lib\core\utils\export_service.dart:30:7 - Unnecessary duplication of receiver. Try using a cascade to avoid the duplication. - cascade_invocations
+   info - lib\core\utils\export_service.dart:30:7 - Unnecessary duplication of receiver. Try using a cascade to avoid the duplication. - cascade_invocations
+   info - lib\core\utils\export_service.dart:33:7 - Unnecessary duplication of receiver. Try using a cascade to avoid the duplication. - cascade_invocations
+   info - lib\core\utils\export_service.dart:48:7 - Missing documentation explaining why the diagnostic is ignored. Try adding a comment immediately above the ignore comment. - document_ignores
+   info - lib\core\utils\export_service.dart:55:7 - Missing documentation explaining why the diagnostic is ignored. Try adding a comment immediately above the ignore comment. - document_ignores
+   info - lib\core\widgets\custom_button.dart:16:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\core\widgets\custom_button.dart:16:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\core\widgets\custom_button.dart:17:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\core\widgets\custom_button.dart:17:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\core\widgets\custom_text_field.dart:16:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\core\widgets\custom_text_field.dart:16:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\admin\providers\admin_provider.dart:17:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\admin\providers\admin_provider.dart:17:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\admin\providers\admin_provider.dart:56:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\admin\providers\admin_provider.dart:56:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\admin\screens\user_edit_screen.dart:11:50 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\admin\screens\user_edit_screen.dart:11:50 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\admin\screens\user_edit_screen.dart:21:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\admin\screens\user_edit_screen.dart:21:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\admin\screens\user_edit_screen.dart:34:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\admin\screens\user_edit_screen.dart:34:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\providers\auth_provider.dart:10:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\auth\providers\auth_provider.dart:10:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\auth\providers\auth_provider.dart:10:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\auth\providers\auth_provider.dart:30:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:30:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:30:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:47:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:47:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:47:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:92:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:92:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:92:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:115:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:115:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:115:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:119:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:119:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\auth_provider.dart:119:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\registration_provider.dart:11:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\registration_provider.dart:11:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\registration_provider.dart:11:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\registration_provider.dart:24:29 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\registration_provider.dart:24:29 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\registration_provider.dart:24:29 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\auth\providers\registration_provider.dart:26:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\providers\registration_provider.dart:26:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\providers\registration_provider.dart:26:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\screens\login_screen.dart:17:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\screens\login_screen.dart:17:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\screens\login_screen.dart:30:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\screens\login_screen.dart:30:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\screens\login_screen.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\screens\login_screen.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\screens\registration_step1_screen.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\screens\registration_step1_screen.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\screens\registration_step2_screen.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\screens\registration_step2_screen.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\screens\registration_step3_screen.dart:17:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\screens\registration_step3_screen.dart:17:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\screens\registration_step3_screen.dart:30:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\screens\registration_step3_screen.dart:30:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\auth\screens\registration_step3_screen.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\auth\screens\registration_step3_screen.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\calendar\screens\calendar_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\calendar_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\calendar_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\calendar_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\calendar_screen.dart:13:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\calendar\screens\calendar_screen.dart:13:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\calendar\screens\calendar_screen.dart:26:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\calendar\screens\calendar_screen.dart:26:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\calendar\screens\calendar_screen.dart:29:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\calendar\screens\calendar_screen.dart:29:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\calendar\screens\event_detail_screen.dart:16:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\event_detail_screen.dart:16:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\event_detail_screen.dart:18:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\event_detail_screen.dart:18:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\event_detail_screen.dart:18:53 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\calendar\screens\event_detail_screen.dart:18:53 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\calendar\screens\event_detail_screen.dart:19:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\event_detail_screen.dart:19:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\calendar\screens\event_detail_screen.dart:117:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\calendar\screens\event_detail_screen.dart:117:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\calendar\screens\event_detail_screen.dart:118:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\calendar\screens\event_detail_screen.dart:118:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\calendar\screens\event_detail_screen.dart:119:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\calendar\screens\event_detail_screen.dart:119:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\calendar\screens\event_detail_screen.dart:262:25 - Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited'. - unawaited_futures
+   info - lib\features\calendar\screens\event_detail_screen.dart:262:25 - Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited'. - unawaited_futures
+   info - lib\features\calendar\screens\event_detail_screen.dart:278:29 - Use an if-null operator to convert a 'null' to a 'bool'. Try using an if-null operator. - use_if_null_to_convert_nulls_to_bools
+   info - lib\features\calendar\screens\event_detail_screen.dart:278:29 - Use an if-null operator to convert a 'null' to a 'bool'. Try using an if-null operator. - use_if_null_to_convert_nulls_to_bools
+   info - lib\features\calendar\screens\event_detail_screen.dart:784:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\calendar\screens\event_detail_screen.dart:784:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\events\models\event_model.dart:122:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\models\event_model.dart:122:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\models\event_model.dart:122:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\providers\event_logistics_provider.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_logistics_provider.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_logistics_provider.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_logistics_provider.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_logistics_provider.dart:7:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\events\providers\event_logistics_provider.dart:7:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\events\providers\event_logistics_provider.dart:7:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_logistics_provider.dart:7:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_logistics_provider.dart:8:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\providers\event_logistics_provider.dart:8:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\providers\event_payments_provider.dart:23:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:23:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:27:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:27:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:28:13 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:28:13 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:34:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\events\providers\event_payments_provider.dart:34:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\events\providers\event_payments_provider.dart:39:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:39:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:39:46 - 'bool' parameters should be named parameters. Try converting the parameter to a named parameter. - avoid_positional_boolean_parameters
+   info - lib\features\events\providers\event_payments_provider.dart:39:46 - 'bool' parameters should be named parameters. Try converting the parameter to a named parameter. - avoid_positional_boolean_parameters
+   info - lib\features\events\providers\event_payments_provider.dart:43:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:43:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\event_payments_provider.dart:46:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\providers\event_payments_provider.dart:46:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\providers\events_provider.dart:7:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:7:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:8:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:8:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:10:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\events\providers\events_provider.dart:10:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\events\providers\events_provider.dart:10:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:10:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:13:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:13:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:17:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:17:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:18:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:18:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:20:13 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:20:13 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:22:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:22:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:26:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:26:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:30:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:30:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\providers\events_provider.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\providers\events_provider.dart:33:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\repositories\event_logistics_repository.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\event_logistics_repository.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\event_logistics_repository.dart:6:24 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\event_logistics_repository.dart:6:24 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\event_logistics_repository.dart:10:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\repositories\event_logistics_repository.dart:10:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\repositories\event_payments_repository.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\event_payments_repository.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\event_payments_repository.dart:6:32 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\event_payments_repository.dart:6:32 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\event_payments_repository.dart:12:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\repositories\event_payments_repository.dart:12:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\repositories\events_repository.dart:6:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\events_repository.dart:6:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\events_repository.dart:7:28 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\events_repository.dart:7:28 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\events_repository.dart:12:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\events_repository.dart:12:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\repositories\events_repository.dart:28:7 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\events\repositories\events_repository.dart:28:7 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\events\repositories\events_repository.dart:30:7 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\events\repositories\events_repository.dart:30:7 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\events\repositories\events_repository.dart:34:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\repositories\events_repository.dart:34:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\event_creation_screen.dart:4:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\events\screens\event_creation_screen.dart:4:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\events\screens\event_creation_screen.dart:5:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\events\screens\event_creation_screen.dart:5:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\events\screens\event_creation_screen.dart:6:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\events\screens\event_creation_screen.dart:6:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\events\screens\event_creation_screen.dart:6:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\events\screens\event_creation_screen.dart:6:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\events\screens\event_creation_screen.dart:7:1 - Place 'package:' imports before relative imports. Try sorting the directives. - directives_ordering
+   info - lib\features\events\screens\event_creation_screen.dart:7:1 - Place 'package:' imports before relative imports. Try sorting the directives. - directives_ordering
+   info - lib\features\events\screens\event_creation_screen.dart:8:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\events\screens\event_creation_screen.dart:8:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\events\screens\event_creation_screen.dart:10:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_creation_screen.dart:10:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_creation_screen.dart:11:21 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_creation_screen.dart:11:21 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_creation_screen.dart:12:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\events\screens\event_creation_screen.dart:12:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\events\screens\event_creation_screen.dart:12:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_creation_screen.dart:12:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_creation_screen.dart:110:79 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes
+   info - lib\features\events\screens\event_creation_screen.dart:110:79 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes
+   info - lib\features\events\screens\event_creation_screen.dart:124:5 - Local variables should be final. Try making the variable final. - prefer_final_locals
+   info - lib\features\events\screens\event_creation_screen.dart:124:5 - Local variables should be final. Try making the variable final. - prefer_final_locals
+   info - lib\features\events\screens\event_creation_screen.dart:124:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\events\screens\event_creation_screen.dart:124:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\events\screens\event_creation_screen.dart:125:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\events\screens\event_creation_screen.dart:125:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\events\screens\event_creation_screen.dart:126:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\events\screens\event_creation_screen.dart:126:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\events\screens\event_creation_screen.dart:127:5 - Local variables should be final. Try making the variable final. - prefer_final_locals
+   info - lib\features\events\screens\event_creation_screen.dart:127:5 - Local variables should be final. Try making the variable final. - prefer_final_locals
+   info - lib\features\events\screens\event_creation_screen.dart:127:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\events\screens\event_creation_screen.dart:127:5 - Unnecessary type annotation on a local variable. Try removing the type annotation. - omit_local_variable_types
+   info - lib\features\events\screens\event_creation_screen.dart:171:9 - Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited'. - unawaited_futures
+   info - lib\features\events\screens\event_creation_screen.dart:171:9 - Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited'. - unawaited_futures
+   info - lib\features\events\screens\event_creation_screen.dart:183:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\events\screens\event_creation_screen.dart:183:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\events\screens\event_creation_screen.dart:220:9 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\events\screens\event_creation_screen.dart:220:9 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\events\screens\event_creation_screen.dart:264:56 - Unnecessary use of a 'double' literal. Try using an 'int' literal. - prefer_int_literals
+   info - lib\features\events\screens\event_creation_screen.dart:264:56 - Unnecessary use of a 'double' literal. Try using an 'int' literal. - prefer_int_literals
+   info - lib\features\events\screens\event_creation_screen.dart:309:49 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\events\screens\event_creation_screen.dart:309:49 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\events\screens\event_creation_screen.dart:312:17 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\events\screens\event_creation_screen.dart:312:17 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\events\screens\event_creation_screen.dart:337:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\event_creation_screen.dart:337:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\event_groups_screen.dart:8:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:8:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:9:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:9:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:14:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:14:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:15:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:15:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:18:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:18:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:19:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:19:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:21:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\screens\event_groups_screen.dart:21:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\screens\event_groups_screen.dart:24:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:24:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_groups_screen.dart:31:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_groups_screen.dart:31:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_groups_screen.dart:44:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_groups_screen.dart:44:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_groups_screen.dart:47:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\event_groups_screen.dart:47:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\event_logistics_screen.dart:8:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:8:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:9:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:9:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:14:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:14:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:15:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:15:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:18:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:18:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:19:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:19:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:21:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\screens\event_logistics_screen.dart:21:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\screens\event_logistics_screen.dart:24:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:24:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_logistics_screen.dart:31:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_logistics_screen.dart:31:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_logistics_screen.dart:44:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_logistics_screen.dart:44:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_logistics_screen.dart:47:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\event_logistics_screen.dart:47:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\event_payments_screen.dart:8:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_payments_screen.dart:9:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_payments_screen.dart:14:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_payments_screen.dart:15:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_payments_screen.dart:18:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_payments_screen.dart:19:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_payments_screen.dart:21:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\screens\event_payments_screen.dart:24:20 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\event_payments_screen.dart:31:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_payments_screen.dart:44:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\event_payments_screen.dart:47:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\events_list_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:10:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:10:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:13:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:13:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:14:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:14:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\screens\events_list_screen.dart:21:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\events_list_screen.dart:21:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\events_list_screen.dart:34:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\events_list_screen.dart:34:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\events\screens\events_list_screen.dart:37:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\screens\events_list_screen.dart:37:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:6:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:13:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:14:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:15:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:16:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:18:19 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:33:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:34:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:35:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:36:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:38:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:38:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:45:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:46:25 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:47:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:48:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:49:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:50:14 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:52:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:52:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:54:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:55:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:56:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:57:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:58:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\events\widgets\multi_select_target_dialog.dart:153:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\home\screens\home_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\screens\home_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\screens\home_screen.dart:13:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\home\screens\home_screen.dart:26:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\home\widgets\bd_daily_quote_card.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\bd_daily_quote_card.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\bd_daily_quote_card.dart:6:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\bd_daily_quote_card.dart:8:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\home\widgets\bd_daily_quote_card.dart:8:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\bd_daily_quote_card.dart:10:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\home\widgets\bd_daily_quote_card.dart:11:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\home\widgets\bd_daily_quote_card.dart:23:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\home\widgets\capi_dashboard.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\capi_dashboard.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\capi_dashboard.dart:7:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\home\widgets\capi_dashboard.dart:7:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\capi_dashboard.dart:9:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\home\widgets\capi_dashboard.dart:14:12 - Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree. - avoid_unnecessary_containers
+   info - lib\features\home\widgets\capi_dashboard.dart:15:14 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\home\widgets\capi_dashboard.dart:18:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\home\widgets\greeting_header.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\greeting_header.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\greeting_header.dart:7:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\home\widgets\greeting_header.dart:7:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\greeting_header.dart:9:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\home\widgets\greeting_header.dart:16:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\home\widgets\soci_dashboard.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\soci_dashboard.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\soci_dashboard.dart:7:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\home\widgets\soci_dashboard.dart:7:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\soci_dashboard.dart:9:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\home\widgets\soci_dashboard.dart:14:12 - Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree. - avoid_unnecessary_containers
+   info - lib\features\home\widgets\soci_dashboard.dart:15:14 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\home\widgets\soci_dashboard.dart:18:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\home\widgets\user_summary_bar.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\user_summary_bar.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\user_summary_bar.dart:7:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\home\widgets\user_summary_bar.dart:7:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\home\widgets\user_summary_bar.dart:9:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\home\widgets\user_summary_bar.dart:14:12 - Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree. - avoid_unnecessary_containers
+   info - lib\features\home\widgets\user_summary_bar.dart:18:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\management\models\anno_associativo.dart:2:1 - Dangling library doc comment. Add a 'library' directive after the library comment. - dangling_library_doc_comments
+   info - lib\features\management\models\anno_associativo.dart:2:1 - Dangling library doc comment. Add a 'library' directive after the library comment. - dangling_library_doc_comments
+   info - lib\features\management\models\anno_associativo.dart:8:1 - Missing documentation explaining why the diagnostic is ignored. Try adding a comment immediately above the ignore comment. - document_ignores
+   info - lib\features\management\models\anno_associativo.dart:8:1 - Missing documentation explaining why the diagnostic is ignored. Try adding a comment immediately above the ignore comment. - document_ignores
+   info - lib\features\management\models\anno_associativo.dart:14:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\models\anno_associativo.dart:14:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\models\anno_associativo.dart:15:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\models\anno_associativo.dart:15:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\models\anno_associativo.dart:27:27 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\models\anno_associativo.dart:27:27 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\providers\archive_provider.dart:9:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\providers\archive_provider.dart:11:9 - Closure should be a tearoff. Try using a tearoff rather than a closure. - unnecessary_lambdas
+   info - lib\features\management\providers\archive_provider.dart:11:46 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\management\providers\archive_provider.dart:13:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\providers\archive_provider.dart:20:37 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\management\providers\archive_provider.dart:22:5 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\management\providers\archive_provider.dart:23:5 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\management\providers\archive_provider.dart:24:5 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\management\providers\archive_provider.dart:25:5 - The value of the argument is redundant because it matches the default value. Try removing the argument. - avoid_redundant_argument_values
+   info - lib\features\management\providers\archive_provider.dart:29:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\providers\archive_provider.dart:31:10 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\providers\archive_provider.dart:31:26 - Use 'const' literals as arguments to constructors of '@immutable' classes. Try adding 'const' before the literal. - prefer_const_literals_to_create_immutables
+   info - lib\features\management\providers\archive_provider.dart:32:16 - Use 'const' literals as arguments to constructors of '@immutable' classes. Try adding 'const' before the literal. - prefer_const_literals_to_create_immutables
+   info - lib\features\management\providers\archive_provider.dart:33:15 - Use 'const' literals as arguments to constructors of '@immutable' classes. Try adding 'const' before the literal. - prefer_const_literals_to_create_immutables
+   info - lib\features\management\providers\archive_provider.dart:34:18 - Use 'const' literals as arguments to constructors of '@immutable' classes. Try adding 'const' before the literal. - prefer_const_literals_to_create_immutables
+   info - lib\features\management\providers\archive_provider.dart:35:19 - Use 'const' literals as arguments to constructors of '@immutable' classes. Try adding 'const' before the literal. - prefer_const_literals_to_create_immutables
+   info - lib\features\management\providers\archive_provider.dart:40:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\providers\archive_provider.dart:41:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\providers\archive_provider.dart:45:13 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\providers\archive_provider.dart:52:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\management\providers\archive_provider.dart:56:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\management\repositories\archive_repository.dart:7:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\repositories\archive_repository.dart:11:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\repositories\archive_repository.dart:12:33 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\repositories\archive_repository.dart:16:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\management\screens\archive_detail_screen.dart:4:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\management\screens\archive_detail_screen.dart:6:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\archive_detail_screen.dart:7:13 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\archive_detail_screen.dart:9:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\management\screens\archive_detail_screen.dart:9:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\archive_detail_screen.dart:9:55 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\management\screens\archive_detail_screen.dart:47:17 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:48:26 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:49:28 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:51:33 - Use 'const' literals as arguments to constructors of '@immutable' classes. Try adding 'const' before the literal. - prefer_const_literals_to_create_immutables
+   info - lib\features\management\screens\archive_detail_screen.dart:62:24 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:63:18 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:63:32 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:170:50 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\management\screens\archive_detail_screen.dart:172:67 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\management\screens\archive_detail_screen.dart:189:18 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:208:18 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:227:18 - Use 'const' with the constructor to improve performance. Try adding the 'const' keyword to the constructor invocation. - prefer_const_constructors
+   info - lib\features\management\screens\archive_detail_screen.dart:238:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\management\screens\archive_screen.dart:14:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\archive_screen.dart:15:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\management_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\management_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\management_screen.dart:13:3 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\management\screens\management_screen.dart:26:5 - To-do comment doesn't follow the Flutter style. Try following the Flutter style for to-do comments. - flutter_style_todos
+   info - lib\features\management\screens\management_screen.dart:29:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\management\screens\socio_archive_detail_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\socio_archive_detail_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\socio_archive_detail_screen.dart:8:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\management\screens\socio_archive_detail_screen.dart:9:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\management\screens\socio_archive_detail_screen.dart:12:13 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\socio_archive_detail_screen.dart:13:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\management\screens\socio_archive_detail_screen.dart:34:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\notifications\models\notification_model.dart:36:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\notifications\models\notification_model.dart:36:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\notifications\providers\notifications_provider.dart:83:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\notifications\providers\notifications_provider.dart:105:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\notifications\providers\notifications_provider.dart:122:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\notifications\providers\notifications_provider.dart:145:9 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\notifications\providers\notifications_provider.dart:147:9 - Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited'. - unawaited_futures
+   info - lib\features\notifications\providers\notifications_provider.dart:170:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\notifications\repositories\notifications_repository.dart:7:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\notifications\repositories\notifications_repository.dart:34:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\notifications\repositories\notifications_repository.dart:62:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\notifications\repositories\notifications_repository.dart:80:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\notifications\repositories\notifications_repository.dart:97:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\notifications\repositories\notifications_repository.dart:106:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\notifications\screens\notifications_screen.dart:9:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\notifications\screens\notifications_screen.dart:11:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\notifications\screens\notifications_screen.dart:12:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:2:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\profile\providers\campetti_provider.dart:3:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\profile\providers\campetti_provider.dart:3:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\profile\providers\campetti_provider.dart:6:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:12:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:16:3 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\providers\campetti_provider.dart:16:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:24:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:31:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:41:7 - Missing an 'await' for the 'Future' computed by this expression. Try adding an 'await' or wrapping the expression with 'unawaited'. - unawaited_futures
+   info - lib\features\profile\providers\campetti_provider.dart:46:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:56:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:60:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:63:3 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\providers\campetti_provider.dart:63:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:67:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:73:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:81:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\campetti_provider.dart:88:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\profile\providers\censimenti_provider.dart:3:8 - Use 'package:' imports for files in the 'lib' directory. Try converting the URI to a 'package:' URI. - always_use_package_imports
+   info - lib\features\profile\providers\censimenti_provider.dart:6:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:11:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:15:3 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\providers\censimenti_provider.dart:15:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:17:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:23:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\providers\censimenti_provider.dart:28:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:38:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:43:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:46:3 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\providers\censimenti_provider.dart:46:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:48:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:53:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\providers\censimenti_provider.dart:58:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:66:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\providers\censimenti_provider.dart:73:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\profile\repositories\campetti_repository.dart:2:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\profile\repositories\campetti_repository.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\campetti_repository.dart:8:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\campetti_repository.dart:11:3 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\repositories\campetti_repository.dart:11:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\campetti_repository.dart:14:38 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\campetti_repository.dart:22:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\campetti_repository.dart:23:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\campetti_repository.dart:29:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\campetti_repository.dart:33:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\campetti_repository.dart:34:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\campetti_repository.dart:40:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\campetti_repository.dart:44:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\campetti_repository.dart:45:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\campetti_repository.dart:51:38 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\campetti_repository.dart:60:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\campetti_repository.dart:61:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\campetti_repository.dart:67:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\campetti_repository.dart:70:76 - Don't cast a nullable value to a non-nullable type. Try adding a not-null assertion ('!') to make the type non-nullable. - cast_nullable_to_non_nullable
+   info - lib\features\profile\repositories\campetti_repository.dart:71:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\campetti_repository.dart:78:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\campetti_repository.dart:81:9 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\campetti_repository.dart:85:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\campetti_repository.dart:86:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\campetti_repository.dart:90:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\profile\repositories\censimenti_repository.dart:3:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\features\profile\repositories\censimenti_repository.dart:6:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\censimenti_repository.dart:10:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\censimenti_repository.dart:13:3 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\repositories\censimenti_repository.dart:13:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\censimenti_repository.dart:15:38 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\censimenti_repository.dart:27:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\censimenti_repository.dart:28:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\censimenti_repository.dart:33:38 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\censimenti_repository.dart:42:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\censimenti_repository.dart:43:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\censimenti_repository.dart:48:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\censimenti_repository.dart:56:55 - Unnecessary use of a raw string. Try using a normal string. - unnecessary_raw_strings
+   info - lib\features\profile\repositories\censimenti_repository.dart:82:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\censimenti_repository.dart:83:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\censimenti_repository.dart:88:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\censimenti_repository.dart:97:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\censimenti_repository.dart:98:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\censimenti_repository.dart:103:18 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\repositories\censimenti_repository.dart:107:7 - Catch clause should use 'on' to specify the type of exception being caught. Try adding an 'on' clause before the 'catch'. - avoid_catches_without_on_clauses
+   info - lib\features\profile\repositories\censimenti_repository.dart:108:7 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+   info - lib\features\profile\repositories\censimenti_repository.dart:112:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\profile\screens\censimento_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\censimento_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\censimento_screen.dart:27:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:11:8 - The imported package 'pdf' isn't a dependency of the importing package. Try adding a dependency for 'pdf' in the 'pubspec.yaml' file. - depend_on_referenced_packages
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:12:8 - The imported package 'pdf' isn't a dependency of the importing package. Try adding a dependency for 'pdf' in the 'pubspec.yaml' file. - depend_on_referenced_packages
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:17:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:19:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:21:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:22:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:23:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:24:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:26:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:27:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:28:14 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:29:43 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:39:9 - The variable name '_FiscalCodeCtrl' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style. - non_constant_identifier_names
+   info - lib\features\profile\screens\in_app_pdf_signer_screen.dart:90:7 - Unnecessary duplication of receiver. Try using a cascade to avoid the duplication. - cascade_invocations
+   info - lib\features\profile\screens\profile_screen.dart:15:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\screens\profile_screen.dart:16:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_campetti_section.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_campetti_section.dart:5:31 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_campetti_section.dart:7:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\widgets\profile_campetti_section.dart:7:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_campetti_section.dart:14:12 - Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree. - avoid_unnecessary_containers
+   info - lib\features\profile\widgets\profile_campetti_section.dart:18:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:6:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:7:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:8:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:9:14 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:11:3 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:11:3 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:20:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:21:29 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:22:14 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:23:14 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:24:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:25:22 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:27:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:27:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:29:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:30:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:31:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:33:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:48:64 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:49:30 - Use an if-null operator to convert a 'null' to a 'bool'. Try using an if-null operator. - use_if_null_to_convert_nulls_to_bools
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:51:50 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:83:27 - Unnecessary escape of '''. Try changing the outer quotes to '"'. - avoid_escaping_inner_quotes
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:113:67 - Missing a required trailing comma. Try adding a trailing comma. - require_trailing_commas
+   info - lib\features\profile\widgets\profile_commitments_objectives_section.dart:127:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\profile\widgets\profile_specialties_section.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_specialties_section.dart:5:31 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_specialties_section.dart:7:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\widgets\profile_specialties_section.dart:7:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\profile_specialties_section.dart:14:12 - Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree. - avoid_unnecessary_containers
+   info - lib\features\profile\widgets\profile_specialties_section.dart:18:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\profile\widgets\scout_card.dart:4:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\scout_card.dart:5:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\scout_card.dart:6:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\scout_card.dart:7:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\scout_card.dart:8:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\scout_card.dart:9:17 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\scout_card.dart:11:9 - Constructor declarations should be before non-constructor declarations. Try moving the constructor declaration before all other members. - sort_constructors_first
+   info - lib\features\profile\widgets\scout_card.dart:11:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\profile\widgets\scout_card.dart:13:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\widgets\scout_card.dart:14:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\widgets\scout_card.dart:15:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\widgets\scout_card.dart:16:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\profile\widgets\scout_card.dart:30:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\search\screens\search_members_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\search\screens\search_members_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\search\screens\search_members_screen.dart:27:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\features\warehouse\screens\warehouse_screen.dart:5:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\warehouse\screens\warehouse_screen.dart:6:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\warehouse\screens\warehouse_screen.dart:8:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\warehouse\screens\warehouse_screen.dart:9:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\warehouse\screens\warehouse_screen.dart:10:19 - Required named parameters should be before optional named parameters. Try moving the required named parameter to be before any optional named parameters. - always_put_required_named_parameters_first
+   info - lib\features\warehouse\screens\warehouse_screen.dart:13:16 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\warehouse\screens\warehouse_screen.dart:14:14 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\warehouse\screens\warehouse_screen.dart:15:14 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\features\warehouse\screens\warehouse_screen.dart:36:2 - Missing a newline at the end of the file. Try adding a newline at the end of the file. - eol_at_end_of_file
+   info - lib\main.dart:5:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\main.dart:12:1 - Sort directive sections alphabetically. Try sorting the directives. - directives_ordering
+   info - lib\main.dart:39:7 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - lib\main.dart:40:9 - Missing documentation for a public member. Try adding documentation for the member. - public_member_api_docs
+   info - pubspec.yaml:14:3 - Dependencies not sorted alphabetically. Try sorting the dependencies alphabetically (A to Z). - sort_pub_dependencies
+   info - pubspec.yaml:14:3 - Dependencies not sorted alphabetically. Try sorting the dependencies alphabetically (A to Z). - sort_pub_dependencies
+   info - pubspec.yaml:45:3 - Dependencies not sorted alphabetically. Try sorting the dependencies alphabetically (A to Z). - sort_pub_dependencies
+   info - pubspec.yaml:45:3 - Dependencies not sorted alphabetically. Try sorting the dependencies alphabetically (A to Z). - sort_pub_dependencies
+   info - scratch.dart:5:3 - Don't invoke 'print' in production code. Try using a logging framework. - avoid_print
+
+628 issues found.

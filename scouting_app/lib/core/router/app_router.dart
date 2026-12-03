@@ -1,30 +1,35 @@
+// Package imports:
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/screens/registration_step1_screen.dart';
-import '../../features/auth/screens/registration_step2_screen.dart';
-import '../../features/auth/screens/registration_step3_screen.dart';
-import '../../features/auth/screens/login_screen.dart';
-import '../../features/home/screens/home_screen.dart';
-import '../../features/auth/providers/auth_provider.dart';
-import '../../features/admin/screens/pending_users_screen.dart';
-import '../../features/admin/screens/users_management_screen.dart';
-import '../../features/notifications/screens/notifications_screen.dart';
-import '../../features/events/screens/events_list_screen.dart';
-import '../../features/events/screens/event_creation_screen.dart';
-import '../../features/events/screens/event_groups_screen.dart';
-import '../../features/events/screens/event_logistics_screen.dart';
-import '../../features/events/models/event_model.dart';
-import '../../features/profile/screens/censimento_screen.dart';
-import '../../features/events/screens/event_payments_screen.dart';
-import '../../features/calendar/screens/calendar_screen.dart';
-import '../../features/calendar/screens/event_detail_screen.dart';
-import '../../features/warehouse/screens/warehouse_screen.dart';
-import '../../features/management/screens/management_screen.dart';
-import '../../features/management/screens/archive_screen.dart';
-import '../../features/management/screens/archive_detail_screen.dart';
-import '../../features/management/screens/socio_archive_detail_screen.dart';
+// Project imports:
+import 'package:scouting_app/features/admin/screens/pending_users_screen.dart';
+import 'package:scouting_app/features/admin/screens/users_management_screen.dart';
+import 'package:scouting_app/features/auth/providers/auth_provider.dart';
+import 'package:scouting_app/features/auth/screens/login_screen.dart';
+import 'package:scouting_app/features/auth/screens/registration_step1_screen.dart';
+import 'package:scouting_app/features/auth/screens/registration_step2_screen.dart';
+import 'package:scouting_app/features/auth/screens/registration_step3_screen.dart';
+import 'package:scouting_app/features/calendar/screens/calendar_screen.dart';
+import 'package:scouting_app/features/calendar/screens/event_detail_screen.dart';
+import 'package:scouting_app/features/events/models/event_model.dart';
+import 'package:scouting_app/features/events/screens/event_creation_screen.dart';
+import 'package:scouting_app/features/events/screens/event_groups_screen.dart';
+import 'package:scouting_app/features/events/screens/event_logistics_screen.dart';
+import 'package:scouting_app/features/events/screens/event_payments_screen.dart';
+import 'package:scouting_app/features/events/screens/events_list_screen.dart';
+import 'package:scouting_app/features/home/screens/home_screen.dart';
+import 'package:scouting_app/features/management/screens/archive_detail_screen.dart';
+import 'package:scouting_app/features/management/screens/archive_screen.dart';
+import 'package:scouting_app/features/management/screens/management_screen.dart';
+import 'package:scouting_app/features/management/screens/socio_archive_detail_screen.dart';
+import 'package:scouting_app/features/notifications/screens/notifications_screen.dart';
+import 'package:scouting_app/features/profile/screens/censimento_screen.dart';
+import 'package:scouting_app/features/warehouse/screens/warehouse_screen.dart';
 
+/// Provider that creates and configures the application's router.
+///
+/// Handles authentication-based redirects and defines all application routes.
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/login',
@@ -95,35 +100,35 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/events/edit',
         builder: (context, state) {
-          final event = state.extra as EventModel;
+          final event = state.extra! as EventModel;
           return EventCreationScreen(eventToEdit: event);
         },
       ),
       GoRoute(
         path: '/events/create/groups',
         builder: (context, state) {
-          final event = state.extra as EventModel;
+          final event = state.extra! as EventModel;
           return EventGroupsScreen(draftEvent: event);
         },
       ),
       GoRoute(
         path: '/events/logistics',
         builder: (context, state) {
-          final event = state.extra as EventModel;
+          final event = state.extra! as EventModel;
           return EventLogisticsScreen(event: event);
         },
       ),
       GoRoute(
         path: '/events/payments',
         builder: (context, state) {
-          final event = state.extra as EventModel;
+          final event = state.extra! as EventModel;
           return EventPaymentsScreen(event: event);
         },
       ),
       GoRoute(
         path: '/events/detail',
         builder: (context, state) {
-          final event = state.extra as EventModel;
+          final event = state.extra! as EventModel;
           return EventDetailScreen(event: event);
         },
       ),
@@ -138,8 +143,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           // If no profile passed, try to get from auth provider
           return WarehouseScreen(
             userBranca: profile?['branch'] as String? ?? '',
-            canEditPermanent: profile?['role'] == 'capo' || profile?['role'] == 'capo gruppo' || profile?['is_warehouse_keeper'] == true,
-            hasTemporaryLogisticsAccess: profile?['hasTemporaryLogisticsAccess'] == true,
+            canEditPermanent: profile?['role'] == 'capo' ||
+                profile?['role'] == 'capo gruppo' ||
+                profile?['is_warehouse_keeper'] == true,
+            hasTemporaryLogisticsAccess:
+                profile?['hasTemporaryLogisticsAccess'] == true,
           );
         },
       ),
@@ -167,7 +175,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final annoInizio = int.parse(state.pathParameters['annoInizio']!);
           final profileId = state.pathParameters['profileId']!;
-          return SocioArchiveDetailScreen(annoInizio: annoInizio, profileId: profileId);
+          return SocioArchiveDetailScreen(
+              annoInizio: annoInizio, profileId: profileId);
         },
       ),
     ],

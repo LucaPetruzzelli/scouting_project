@@ -1,103 +1,139 @@
-class EventModel {
-  final String id;
-  final String title;
-  final String? description;
-  final DateTime startDate;
-  final DateTime endDate;
-  final String? location;
-  final String createdBy;
-  final List<String> targetRoles;
-  final List<String> targetBranches;
-  final List<String> targetSquads;
-  final List<String> targetUsers;
-  final List<String> logisticsUserIds; // Gestito separatamente via event_logistics_members
-  final String eventType;
-  final double? fee;
-  final bool hasGroups;
-  final List<Map<String, dynamic>> groupsData;
-  final DateTime createdAt;
+// Package imports:
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-  EventModel({
-    required this.id,
-    required this.title,
-    this.description,
-    required this.startDate,
-    required this.endDate,
-    this.location,
-    required this.createdBy,
-    required this.targetRoles,
-    required this.targetBranches,
-    required this.targetSquads,
-    required this.targetUsers,
-    this.logisticsUserIds = const [],
-    this.eventType = 'Riunione',
-    this.fee,
-    this.hasGroups = false,
-    this.groupsData = const [],
-    required this.createdAt,
-  });
+// Suppress invalid_annotation_target warnings for @Default and @JsonKey annotations.
+// These annotations are valid for Freezed classes but very_good_analysis flags them.
+// ignore_for_file: invalid_annotation_target
 
-  factory EventModel.fromJson(Map<String, dynamic> json) {
-    return EventModel(
-      id: json['id'] as String,
-      title: json['title'] as String,
-      description: json['description'] as String?,
-      startDate: DateTime.parse(json['start_date'] as String),
-      endDate: DateTime.parse(json['end_date'] as String),
-      location: json['location'] as String?,
-      createdBy: json['created_by'] as String,
-      targetRoles: List<String>.from(json['target_roles'] ?? []),
-      targetBranches: List<String>.from(json['target_branches'] ?? []),
-      targetSquads: List<String>.from(json['target_squads'] ?? []),
-      targetUsers: List<String>.from(json['target_users'] ?? []),
-      logisticsUserIds: List<String>.from(json['logistics_user_ids'] ?? []),
-      eventType: json['event_type'] as String? ?? 'Riunione',
-      fee: json['fee'] != null ? double.tryParse(json['fee'].toString()) : null,
-      hasGroups: json['has_groups'] as bool? ?? false,
-      groupsData: json['groups_data'] != null ? List<Map<String, dynamic>>.from(json['groups_data']) : [],
-      createdAt: DateTime.parse(json['created_at'] as String),
-    );
-  }
+part 'event_model.freezed.dart';
+part 'event_model.g.dart';
 
-  Map<String, dynamic> toJson() {
-    return {
-      if (id.isNotEmpty) 'id': id,
-      'title': title,
-      'description': description,
-      'start_date': startDate.toIso8601String(),
-      'end_date': endDate.toIso8601String(),
-      'location': location,
-      'created_by': createdBy,
-      'target_roles': targetRoles,
-      'target_branches': targetBranches,
-      'target_squads': targetSquads,
-      'target_users': targetUsers,
-      'event_type': eventType,
-      'fee': fee,
-      'has_groups': hasGroups,
-      'groups_data': groupsData,
-    };
-  }
-
-  /// Factory method to create event with logistics user IDs already loaded
-  factory EventModel.withLogistics({
+/// Data model for an event in the scouting app.
+///
+/// Represents events like meetings, excursions, activities, and competitions
+/// with logistics coordination (fees, groups, user assignments).
+@freezed
+class EventModel with _$EventModel {
+  /// Creates an [EventModel] with the required event details.
+  const factory EventModel({
+    /// Unique identifier for the event.
     required String id,
+
+    /// Event title/name.
     required String title,
+
+    /// Start date and time of the event.
+    @JsonKey(name: 'start_date') required DateTime startDate,
+
+    /// End date and time of the event.
+    @JsonKey(name: 'end_date') required DateTime endDate,
+
+    /// User ID of the event creator.
+    @JsonKey(name: 'created_by') required String createdBy,
+
+    /// Creation timestamp.
+    @JsonKey(name: 'created_at') required DateTime createdAt,
+
+    /// Optional event description.
     String? description,
-    required DateTime startDate,
-    required DateTime endDate,
+
+    /// Optional event location.
     String? location,
-    required String createdBy,
-    required List<String> targetRoles,
-    required List<String> targetBranches,
-    required List<String> targetSquads,
-    required List<String> targetUsers,
-    List<String> logisticsUserIds = const [],
-    String eventType = 'Riunione',
+
+    /// List of target roles for this event.
+    @Default([]) @JsonKey(name: 'target_roles') List<String> targetRoles,
+
+    /// List of target branches.
+    @Default([]) @JsonKey(name: 'target_branches') List<String> targetBranches,
+
+    /// List of target squad numbers.
+    @Default([]) @JsonKey(name: 'target_squads') List<String> targetSquads,
+
+    /// List of target user IDs.
+    @Default([]) @JsonKey(name: 'target_users') List<String> targetUsers,
+
+    /// List of logistics coordinator user IDs.
+    @Default([])
+    @JsonKey(name: 'logistics_user_ids')
+    List<String> logisticsUserIds,
+
+    /// Type of event (default: 'Riunione').
+    @Default('Riunione') @JsonKey(name: 'event_type') String eventType,
+
+    /// Optional event fee.
     double? fee,
-    bool hasGroups = false,
-    List<Map<String, dynamic>> groupsData = const [],
+
+    /// Whether the event has groups configuration.
+    @Default(false) @JsonKey(name: 'has_groups') bool hasGroups,
+
+    /// Group data for events with group functionality.
+    @Default([])
+    @JsonKey(name: 'groups_data')
+    List<Map<String, dynamic>> groupsData,
+  }) = _EventModel;
+
+  /// Creates an [EventModel] from a JSON map.
+  factory EventModel.fromJson(Map<String, dynamic> json) =>
+      _$EventModelFromJson(json);
+}
+
+/// Extension per metodi di convenienza.
+extension EventModelX on EventModel {
+  /// Check if a user is a logistics member for this event.
+  bool isLogisticsMember(String userId) => logisticsUserIds.contains(userId);
+
+  /// Factory method to create event with logistics user IDs already loaded.
+  static EventModel withLogistics({
+    /// Unique identifier for the event.
+    required String id,
+
+    /// Event title/name.
+    required String title,
+
+    /// Start date and time of the event.
+    required DateTime startDate,
+
+    /// End date and time of the event.
+    required DateTime endDate,
+
+    /// User ID of the event creator.
+    required String createdBy,
+
+    /// List of target roles for this event.
+    required List<String> targetRoles,
+
+    /// List of target branches.
+    required List<String> targetBranches,
+
+    /// List of target squad numbers.
+    required List<String> targetSquads,
+
+    /// List of target user IDs.
+    required List<String> targetUsers,
+
+    /// Creation timestamp.
     required DateTime createdAt,
+
+    /// Optional event description.
+    String? description,
+
+    /// Optional event location.
+    String? location,
+
+    /// List of logistics coordinator user IDs.
+    List<String> logisticsUserIds = const [],
+
+    /// Type of event.
+    String eventType = 'Riunione',
+
+    /// Optional event fee.
+    double? fee,
+
+    /// Whether the event has groups configuration.
+    bool hasGroups = false,
+
+    /// Group data for events with group functionality.
+    List<Map<String, dynamic>> groupsData = const [],
   }) {
     return EventModel(
       id: id,
@@ -119,7 +155,4 @@ class EventModel {
       createdAt: createdAt,
     );
   }
-
-  /// Check if a user is a logistics member for this event
-  bool isLogisticsMember(String userId) => logisticsUserIds.contains(userId);
 }

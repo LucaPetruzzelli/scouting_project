@@ -1,71 +1,53 @@
+// lib/core/widgets/custom_text_field.dart
+// Package imports:
 import 'package:flutter/material.dart';
 
+/// A customizable text field widget with validation support.
+///
+/// [label] - The label text to display above the field.
+/// [initialValue] - Optional initial value for the text field.
+/// [onChanged] - Callback when the text changes.
+/// [validator] - Optional validation function returning an error message.
+/// [isRequired] - If true, adds a 'required' validation check.
 class CustomTextField extends StatelessWidget {
-  final String label;
-  final String? placeholder;
-  final IconData? icon;
-  final bool isPassword;
-  final TextEditingController? controller;
-  final String? Function(String?)? validator;
-  final TextInputType? keyboardType;
-  final bool isRequired;
-
+  /// Creates a [CustomTextField] widget.
   const CustomTextField({
-    super.key,
     required this.label,
-    this.placeholder,
-    this.icon,
-    this.isPassword = false,
-    this.controller,
+    this.onChanged,
     this.validator,
-    this.keyboardType,
+    this.initialValue,
     this.isRequired = false,
+    super.key,
   });
+
+  /// The label text to display above the field.
+  final String label;
+
+  /// Optional initial value for the text field.
+  final String? initialValue;
+
+  /// Callback when the text changes.
+  final ValueChanged<String>? onChanged;
+
+  /// Optional validation function returning an error message.
+  final String? Function(String?)? validator;
+
+  /// If true, adds a 'required' validation check.
+  final bool isRequired;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Text(
-              label,
-              style: Theme.of(context).textTheme.labelMedium,
-            ),
-            if (isRequired)
-              Text(
-                ' *',
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        TextFormField(
-          controller: controller,
-          obscureText: isPassword,
-          keyboardType: keyboardType,
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
-          decoration: InputDecoration(
-            hintText: placeholder,
-            hintStyle: TextStyle(
-              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
-            ),
-            prefixIcon: icon != null
-                ? Icon(
-                    icon,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  )
-                : null,
-          ),
-          validator: validator,
-        ),
-      ],
+    return TextFormField(
+      initialValue: initialValue,
+      onChanged: onChanged,
+      validator: validator ??
+          (isRequired
+              ? (v) => (v?.isEmpty ?? true) ? '$label is required' : null
+              : null),
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
+      ),
     );
   }
 }
