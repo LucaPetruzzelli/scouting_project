@@ -32,7 +32,8 @@ class NotificationsScreen extends ConsumerWidget {
               ref.read(notificationsProvider.notifier).markAllAsRead();
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                    content: Text('Tutte le notifiche segnate come lette')),
+                  content: Text('Tutte le notifiche segnate come lette'),
+                ),
               );
             },
           ),
@@ -47,7 +48,8 @@ class NotificationsScreen extends ConsumerWidget {
               const Icon(Icons.error_outline, size: 48, color: Colors.red),
               const SizedBox(height: 16),
               Text('Errore nel caricamento delle notifiche',
-                  style: theme.textTheme.titleMedium),
+                  style: theme.textTheme.titleMedium,
+                ),
               const SizedBox(height: 8),
               ElevatedButton(
                 onPressed: () => ref
@@ -67,15 +69,20 @@ class NotificationsScreen extends ConsumerWidget {
                   Icon(Icons.notifications_off_outlined,
                       size: 64,
                       color: theme.colorScheme.onSurfaceVariant
-                          .withValues(alpha: 0.5)),
+                          .withValues(alpha: 0.5),
+                    ),
                   const SizedBox(height: 16),
                   Text('Nessuna notifica',
                       style: theme.textTheme.titleLarge?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant)),
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                   const SizedBox(height: 8),
                   Text('La tua bacheca è vuota.',
                       style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant)),
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                 ],
               ),
             );
@@ -140,7 +147,9 @@ class NotificationsScreen extends ConsumerWidget {
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 12),
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -182,13 +191,13 @@ class NotificationsScreen extends ConsumerWidget {
                                       ),
                                       Text(
                                         timeago.format(notification.createdAt,
-                                            locale: 'it'),
+                                            locale: 'it',
+                                          ),
                                         style: TextStyle(
                                           fontSize: 12,
                                           color: isUnread
                                               ? theme.colorScheme.primary
-                                              : theme
-                                                  .colorScheme.onSurfaceVariant,
+                                              : theme.colorScheme.onSurfaceVariant,
                                           fontWeight: isUnread
                                               ? FontWeight.bold
                                               : FontWeight.normal,

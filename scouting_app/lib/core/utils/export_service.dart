@@ -3,10 +3,9 @@ import 'dart:io';
 
 // Package imports:
 import 'package:csv/csv.dart';
-import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:scouting_app/core/services/logging_service.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Utility service for exporting data to various formats.
 ///
@@ -50,7 +49,7 @@ class ExportService {
         text: 'Esportazione dati scout',
       );
     } on Exception catch (e, st) {
-      LoggingService.error('Errore durante l\'esportazione in CSV: $e', st);
+      LoggingService.error("Errore durante l'esportazione in CSV: $e", st);
       rethrow;
     }
   }

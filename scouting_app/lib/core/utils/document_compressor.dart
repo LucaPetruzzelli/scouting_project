@@ -17,8 +17,12 @@ class DocumentCompressor {
   /// [minHeight] - Minimum height after compression, defaults to 1200.
   ///
   /// Returns the compressed file, or the original file if compression fails.
-  static Future<File?> compressImage(File file,
-      {int quality = 70, int minWidth = 1200, int minHeight = 1200}) async {
+  static Future<File?> compressImage(
+    File file, {
+    int quality = 70,
+    int minWidth = 1200,
+    int minHeight = 1200,
+  }) async {
     try {
       final tempDir = await getTemporaryDirectory();
       final targetPath = p.join(
@@ -54,8 +58,10 @@ class DocumentCompressor {
   /// [maxPdfSizeMb] - Maximum allowed PDF size in MB, defaults to 2.0.
   ///
   /// Throws [Exception] if PDF exceeds size limit.
-  static Future<File> processFile(File file,
-      {double maxPdfSizeMb = 2.0}) async {
+  static Future<File> processFile(
+    File file, {
+    double maxPdfSizeMb = 2.0,
+  }) async {
     final extension = p.extension(file.path).toLowerCase();
     final isImage = ['.jpg', '.jpeg', '.png', '.heic'].contains(extension);
 

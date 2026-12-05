@@ -245,13 +245,16 @@ class ArchiveScreen extends ConsumerWidget {
                         children: [
                           if (anno.totaleSoci > 0)
                             _buildStatChip(context, Icons.people,
-                                '${anno.totaleSoci} soci'),
+                                '${anno.totaleSoci} soci',
+                              ),
                           if (anno.totaleCapi > 0)
                             _buildStatChip(context, Icons.school,
-                                '${anno.totaleCapi} capi'),
+                                '${anno.totaleCapi} capi',
+                              ),
                           if (anno.totaleEventi > 0)
                             _buildStatChip(context, Icons.event,
-                                '${anno.totaleEventi} eventi'),
+                                '${anno.totaleEventi} eventi',
+                              ),
                           if (anno.totaleQuoteIncassate > 0)
                             _buildStatChip(
                               context,

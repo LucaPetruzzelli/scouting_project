@@ -119,5 +119,7 @@ class PushNotificationService {
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  LoggingService.debug('Messaggio in background ricevuto: ${message.messageId}');
+  LoggingService.debug(
+    'Messaggio in background ricevuto: ${message.messageId}',
+  );
 }

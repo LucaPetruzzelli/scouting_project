@@ -54,7 +54,10 @@ class ArchiveDetailScreen extends ConsumerWidget {
               // Sezione Eventi
               if (eventi.isNotEmpty)
                 _buildSection(
-                    context, 'Eventi', _buildEventiList(context, eventi)),
+                    context,
+                    'Eventi',
+                    _buildEventiList(context, eventi),
+                  ),
               // Sezione Pagamenti
               if (pagamenti.isNotEmpty)
                 _buildSection(
@@ -82,7 +85,8 @@ class ArchiveDetailScreen extends ConsumerWidget {
                         Icon(Icons.info_outline, size: 64, color: Colors.grey),
                         SizedBox(height: 16),
                         Text(
-                            'Nessun dato disponibile per questo arco temporale'),
+                            'Nessun dato disponibile per questo arco temporale',
+                          ),
                       ],
                     ),
                   ),

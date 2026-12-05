@@ -17,7 +17,8 @@ class CampettiRepository {
 
   /// Retrieves campetti for a specific profile.
   Future<List<Map<String, dynamic>>> getCampettiByProfile(
-      String profileId) async {
+      String profileId,
+    ) async {
     try {
       final response = await _supabase
           .from('campetti')
@@ -59,7 +60,7 @@ class CampettiRepository {
       // Dobbiamo specificare la Foreign Key (!profile_id) perché campetti ha due FK verso profiles
       final response = await _supabase
           .from('campetti')
-          .select('*, profiles!profile_id(nome, cognome, role, branch)')
+          .select('*, profiles!profile_id(nome, cognome, role, branch),')
           .eq('status', 'pending')
           .order('created_at', ascending: false);
       return List<Map<String, dynamic>>.from(response);
@@ -75,7 +76,8 @@ class CampettiRepository {
       final uid = _supabase.auth.currentUser?.id;
       if (uid == null) {
         LoggingService.error(
-            'Utente non autenticato, non è possibile aggiornare lo status del campetto');
+            'Utente non autenticato, non è possibile aggiornare lo status del campetto',
+        );
         return false;
       }
 
@@ -90,7 +92,8 @@ class CampettiRepository {
 
       if (response.isEmpty) {
         LoggingService.error(
-            'Nessuna riga modificata. Probabilmente bloccato dalla policy RLS UPDATE.');
+            'Nessuna riga modificata. Probabilmente bloccato dalla policy RLS UPDATE.',
+        );
         return false;
       }
       return true;

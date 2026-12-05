@@ -157,7 +157,8 @@ class ProfileScreen extends ConsumerWidget {
                 child: Text(
                   'Altre sezioni del profilo in arrivo...',
                   style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant),
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
                 ),
               ),
           ],

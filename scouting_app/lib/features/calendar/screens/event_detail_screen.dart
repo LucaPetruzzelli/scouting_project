@@ -264,7 +264,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                     gradient: LinearGradient(
                       colors: [
                         branchBackgroundColor,
-                        branchBackgroundColor.withValues(alpha: 0.7)
+                        branchBackgroundColor.withValues(alpha: 0.7),
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
@@ -292,15 +292,19 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                           builder: (ctx) => AlertDialog(
                             title: const Text('Elimina evento'),
                             content: const Text(
-                                'Sei sicuro di voler eliminare questo evento?'),
+                                'Sei sicuro di voler eliminare questo evento?',
+                              ),
                             actions: [
                               TextButton(
                                   onPressed: () => Navigator.pop(ctx, false),
-                                  child: const Text('Annulla')),
+                                  child: const Text('Annulla'),
+                              ),
                               TextButton(
                                 onPressed: () => Navigator.pop(ctx, true),
-                                child: const Text('Elimina',
-                                    style: TextStyle(color: Colors.red)),
+                                child: const Text(
+                                  'Elimina',
+                                  style: TextStyle(color: Colors.red),
+                                ),
                               ),
                             ],
                           ),
@@ -318,15 +322,19 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                         const PopupMenuItem(
                             value: 'edit',
                             child: ListTile(
-                                leading: Icon(Icons.edit),
-                                title: Text('Modifica'))),
+                              leading: Icon(Icons.edit),
+                              title: Text('Modifica'),
+                            ),
+                          ),
                       if (isCapo || isCreator)
                         const PopupMenuItem(
                           value: 'delete',
                           child: ListTile(
                             leading: Icon(Icons.delete, color: Colors.red),
-                            title: Text('Elimina',
-                                style: TextStyle(color: Colors.red)),
+                            title: Text(
+                              'Elimina',
+                              style: TextStyle(color: Colors.red),
+                            ),
                           ),
                         ),
                     ],
@@ -462,7 +470,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                   ),
                   const SizedBox(height: 10),
                   _AttendanceConfirmationWidget(
-                      event: widget.event, profile: profile),
+                      event: widget.event,
+                      profile: profile,
+                    ),
                 ],
 
                 const SizedBox(height: 20),
@@ -500,7 +510,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                   ] else ...[
                     // Socio: mostra solo il suo stato pagamento
                     _SocioPaymentStatusWidget(
-                        event: widget.event, profile: profile),
+                        event: widget.event,
+                        profile: profile,
+                      ),
                   ],
                 ],
               ]),
@@ -514,7 +526,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
   // ─── TAB PRESENZE (solo capi) ─────────────────────────────────────────────
 
   Widget _buildAttendanceTab(
-      BuildContext context, Map<String, dynamic>? profile) {
+      BuildContext context, Map<String, dynamic>? profile,
+    ) {
     final paymentsAsync = ref.watch(eventPaymentsProvider(widget.event));
 
     return paymentsAsync.when(
@@ -591,7 +604,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                         ),
                       ),
                       title: Text(nome,
-                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
                       subtitle: Text(p['branch'] as String? ?? ''),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -605,9 +619,11 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                             ),
                             onPressed: () => ref
                                 .read(eventPaymentsProvider(widget.event)
-                                    .notifier)
+                                    .notifier,)
                                 .markAttendance(
-                                    userId: p['id'] as String, present: true),
+                                  userId: p['id'] as String,
+                                  present: true,
+                                ),
                             tooltip: 'Presente',
                           ),
                           IconButton(
@@ -619,9 +635,11 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
                             ),
                             onPressed: () => ref
                                 .read(eventPaymentsProvider(widget.event)
-                                    .notifier)
+                                    .notifier,)
                                 .markAttendance(
-                                    userId: p['id'] as String, present: false),
+                                  userId: p['id'] as String,
+                                  present: false,
+                                ),
                             tooltip: 'Assente',
                           ),
                         ],
@@ -665,7 +683,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
   // ─── TAB QUOTE (solo capi) ────────────────────────────────────────────────
 
   Widget _buildPaymentsTab(
-      BuildContext context, Map<String, dynamic>? profile) {
+      BuildContext context, Map<String, dynamic>? profile,
+    ) {
     return Builder(
       builder: (context) => CustomScrollView(
         slivers: [
@@ -702,7 +721,8 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
       child: ListTile(
         leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
         title: Text(title,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+        ),
         subtitle: Text(
           content,
           style: TextStyle(
@@ -767,7 +787,9 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
         const SizedBox(height: 6),
         Text(label,
             style: TextStyle(
-                color: color, fontWeight: FontWeight.w600, fontSize: 12)),
+                color: color, fontWeight: FontWeight.w600, fontSize: 12,
+            ),
+          ),
       ],
     );
   }
@@ -789,8 +811,10 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen>
 // ─── WIDGET CONFERMA PRESENZA ─────────────────────────────────────────────────
 
 class _AttendanceConfirmationWidget extends ConsumerStatefulWidget {
-  const _AttendanceConfirmationWidget(
-      {required this.event, required this.profile});
+  const _AttendanceConfirmationWidget({
+    required this.event,
+    required this.profile,
+  });
   final EventModel event;
   final Map<String, dynamic>? profile;
 
@@ -918,7 +942,9 @@ class _SocioPaymentStatusWidget extends ConsumerWidget {
         );
       },
       loading: () => const SizedBox(
-          height: 48, child: Center(child: CircularProgressIndicator())),
+          height: 48,
+          child: Center(child: CircularProgressIndicator()),
+        ),
       error: (_, __) => const SizedBox.shrink(),
     );
   }

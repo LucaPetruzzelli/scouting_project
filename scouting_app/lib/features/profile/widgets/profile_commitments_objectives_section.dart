@@ -66,8 +66,7 @@ class ProfileCommitmentsObjectivesSection extends StatelessWidget {
         if (isClanMember) ...[
           Card(
             child: ListTile(
-              leading: Icon(Icons.volunteer_activism_rounded,
-                  color: colorScheme.primary),
+              leading: Icon(Icons.volunteer_activism_rounded, color: colorScheme.primary),
               title: const Text(
                 'Servizio R/S (Clan/Fuoco)',
                 style: TextStyle(fontWeight: FontWeight.bold),
@@ -109,7 +108,8 @@ class ProfileCommitmentsObjectivesSection extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                  "Nessun obiettivo o impegno inserito per l'anno in corso."),
+                  "Nessun obiettivo o impegno inserito per l'anno in corso.",
+                ),
             ),
           )
         else
@@ -117,8 +117,10 @@ class ProfileCommitmentsObjectivesSection extends StatelessWidget {
             (obj) => Card(
               child: ExpansionTile(
                 leading: Icon(Icons.flag_rounded, color: colorScheme.primary),
-                title: Text(obj.title,
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                title: Text(
+                  obj.title,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
                 subtitle: Text(obj.description),
                 childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 children: [

@@ -37,6 +37,7 @@ class _SocioArchiveDetailScreenState
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-        body: Center(child: Text('SocioArchiveDetailScreen')));
+        body: Center(child: Text('SocioArchiveDetailScreen')),
+      );
   }
 }

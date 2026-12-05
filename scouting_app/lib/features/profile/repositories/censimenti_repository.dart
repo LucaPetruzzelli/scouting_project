@@ -56,8 +56,8 @@ class CensimentiRepository {
   }
 
   /// Uploads a document of the specified type.
-  Future<bool> uploadDocument(int anno, String documentType, File file,
-      {String? existingDocId}) async {
+  Future<bool> uploadDocument(
+      int anno, String documentType, File file, {String? existingDocId,}) async {
     try {
       final uid = _supabase.auth.currentUser?.id;
       if (uid == null) return false;

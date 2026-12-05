@@ -176,7 +176,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           final annoInizio = int.parse(state.pathParameters['annoInizio']!);
           final profileId = state.pathParameters['profileId']!;
           return SocioArchiveDetailScreen(
-              annoInizio: annoInizio, profileId: profileId);
+            annoInizio: annoInizio,
+            profileId: profileId,
+          );
         },
       ),
     ],

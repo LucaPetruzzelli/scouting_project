@@ -42,10 +42,12 @@ class MyCensimentoNotifier
   }
 
   /// Uploads a document of the specified type.
-  Future<bool> uploadDocument(String documentType, File file,
-      {String? existingDocId}) async {
-    final success = await _repo.uploadDocument(_currentAnno, documentType, file,
-        existingDocId: existingDocId);
+  Future<bool> uploadDocument(
+      String documentType, File file, {String? existingDocId,}) async {
+    final success = await _repo.uploadDocument(
+        _currentAnno, documentType, file,
+        existingDocId: existingDocId,
+    );
     if (success) {
       await loadCensimento(_currentAnno); // Ricarica dopo l'upload
     }

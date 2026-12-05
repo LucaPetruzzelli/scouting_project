@@ -42,7 +42,8 @@ class CampettiNotifier
 
   /// Adds a new campetto (credit) with the specified details.
   Future<bool> addCampetto(
-      String titolo, String tipo, DateTime start, DateTime end) async {
+      String titolo, String tipo, DateTime start, DateTime end,
+    ) async {
     if (_profileId == null) return false;
     final success = await _repository.insertCampetto({
       'profile_id': _profileId,

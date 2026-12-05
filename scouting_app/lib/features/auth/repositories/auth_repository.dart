@@ -51,8 +51,9 @@ class AuthRepository {
       );
 
       final user = res.user;
-      if (user == null)
+      if (user == null) {
         return "Errore sconosciuto: impossibile creare l'utente.";
+      }
 
       // 2. Inserisci i dati anagrafici nella tabella 'profiles'
       final profileData = await _supabase.from('profiles').insert({
